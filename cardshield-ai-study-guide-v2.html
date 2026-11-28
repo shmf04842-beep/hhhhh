@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملزمة مشروع CardShield AI — النسخة المحدثة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #f6f8fb;
+      --bg-card: #ffffff;
+      --bg-soft: #eef3f9;
+      --bg-accent-soft: #e8f1ff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --emerald: #15803d;
+      --emerald-soft: #f0fdf4;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.85;
+      padding: 28px 16px 60px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header.hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.12), transparent 55%);
+      pointer-events: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    header.hero h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    header.hero p.subtitle {
+      color: #dbeafe;
+      font-size: 1.05rem;
+      max-width: 780px;
+      margin-bottom: 20px;
+    }
+
+    .authors-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+    }
+
+    .authors-box span strong {
+      color: #93c5fd;
+    }
+
+    nav.quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      background: var(--bg-card);
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+    }
+
+    nav.quick-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    nav.quick-nav a:hover {
+      background: var(--bg-accent-soft);
+      color: var(--primary-dark);
+    }
+
+    section.card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--bg-soft);
+    }
+
+    .num-pill {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      min-width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .num-pill.teal { background: var(--teal); }
+    .num-pill.amber { background: var(--amber); }
+    .num-pill.rose { background: var(--rose); }
+    .num-pill.emerald { background: var(--emerald); }
+
+    section.card h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 16px 0 8px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 10px 0 16px;
+    }
+
+    ul.clean-list li {
+      background: var(--bg-soft);
+      border-right: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .sub-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      background: #fafcff;
+    }
+
+    .sub-box.emerald-box {
+      background: var(--emerald-soft);
+      border-color: #bbf7d0;
+    }
+
+    .sub-box.amber-box {
+      background: var(--amber-soft);
+      border-color: #fde68a;
+    }
+
+    .sub-box.rose-box {
+      background: var(--rose-soft);
+      border-color: #fecdd3;
+    }
+
+    .sub-box.teal-box {
+      background: var(--teal-soft);
+      border-color: #99f6e4;
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', monospace;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .quote-box {
+      background: var(--bg-accent-soft);
+      border: 1px solid #bfdbfe;
+      border-right: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+
+    .quote-box .label {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: right;
+      padding: 12px 14px;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag-ok { background: #dcfce7; color: #166534; }
+    .tag-warn { background: #fef3c7; color: #92400e; }
+    .tag-bad { background: #ffe4e6; color: #9f1239; }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 28px;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      nav.quick-nav { display: none; }
+      section.card, header.hero { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">ملزمة المناقشة الشاملة</span>
+        <span class="badge">النسخة المحدثة</span>
+        <span class="badge">تحليل وكشف الاحتيال في البطاقات</span>
+      </div>
+      <h1>مشروع CardShield AI</h1>
+      <p class="subtitle">
+        دليل عملي ومبسّط لشرح خوارزميات الفحص، التمييز بين الشبكات والـ BIN، التوزيع الإحصائي، واختبارات التقييم والمقارنة المرجعية أمام لجنة المناقشة.
+      </p>
+      <div class="authors-box">
+        <span><strong>إعداد الطالبين:</strong> رضوان وائل (رضوان الربيعي) &amp; مؤمل وليد</span>
+        <span><strong>المحاور:</strong> Luhn · BIN/IIN · الإحصاء والأنماط · التقييم والاختبار</span>
+      </div>
+    </header>
+
+    <nav class="quick-nav" aria-label="التنقل السريع">
+      <a href="#luhn">1. خوارزمية Luhn</a>
+      <a href="#bin-network">2. الفيزا والماستر وBIN</a>
+      <a href="#fields-stats">3. CVV والاسم والإحصاء</a>
+      <a href="#synthetic">4. بيانات اصطناعية</a>
+      <a href="#reasons">5. أسباب التصنيف</a>
+      <a href="#benchmark">6. المقارنة المرجعية</a>
+      <a href="#metrics">7. الدقة والإنذارات الخاطئة</a>
+    </nav>
+
+    <!-- 1. Luhn Algorithm -->
+    <section id="luhn" class="card">
+      <div class="section-head">
+        <span class="num-pill">1</span>
+        <h2>خوارزمية Luhn (فحص صحة الرقم حسابياً)</h2>
+      </div>
+      <p>
+        خوارزمية <strong>Luhn</strong> هي قاعدة رياضية سريعة تتحقق من أن رقم البطاقة مكتوب بصيغة حسابية صحيحة لتقليل أخطاء الكتابة أو الأرقام العشوائية، ولا تثبت وحدها أن البطاقة فعّالة أو مملوكة.
+      </p>
+      <ul class="clean-list">
+        <li><strong>المرور من اليمين إلى اليسار:</strong> نبدأ من أقصى اليمين ونمشي نحو اليسار.</li>
+        <li><strong>مضاعفة الخانات البديلة:</strong> نضاعف كل رقم ثانٍ (الثاني، الرابع، السادس... من اليمين)، بينما نترك الخانات الأخرى كما هي.</li>
+        <li><strong>تعديل الناتج إذا زاد عن 9:</strong> إذا كان حاصل الضرب أكبر من <code>9</code>، نطرح منه <code>9</code> (وهو نفس جمع خاناته). مثلاً: الرقم <code>9</code> إذا جاء في خانة الضرب يصبح <code>9 × 2 = 18</code> ثم <code>18 - 9 = 9</code> فيبقى <code>9</code> كما هو.</li>
+        <li><strong>الجمع وقابلية القسمة على 10:</strong> نجمع كل القيم الناتجة؛ إذا كان المجموع يقبل القسمة على <code>10</code> بدون باقٍ (<code>المجموع % 10 == 0</code>) فالفحص الحسابي ناجح.</li>
+      </ul>
+      <div class="quote-box">
+        <span class="label">إجابة جاهزة للجنة</span>
+        "خوارزمية Luhn تمر على رقم البطاقة من اليمين لليسار، تضاعف كل رقم ثانٍ، وإذا صار الناتج أكبر من 9 تنقص منه 9، ثم تجمع الكل؛ وإذا الناتج يقبل القسمة على 10 يكون الرقم سليم حسابياً."
+      </div>
+    </section>
+
+    <!-- 2. Visa, Mastercard & BIN -->
+    <section id="bin-network" class="card">
+      <div class="section-head">
+        <span class="num-pill teal">2</span>
+        <h2>التمييز بين Visa وMastercard ومفهوم BIN / IIN</h2>
+      </div>
+      <p>
+        <strong>الـ BIN</strong> (أو <strong>IIN</strong>) هو أول <code>6</code> إلى <code>8</code> أرقام من يسار رقم البطاقة، ويُستخدم لتحديد هوية الجهة المصدرة أو الشبكة واكتشاف النطاقات التجريبية المعروفة.
+      </p>
+      <div class="grid-2">
+        <div class="sub-box">
+          <h3>بطاقة Visa</h3>
+          <p>تبدأ دائماً بالرقم <code>4</code> من اليسار، ويكون طولها عادةً <code>16</code> خانة (أو <code>13</code> أو <code>19</code>)، ورمز الأمان فيها يتكون من <code>3</code> خانات.</p>
+        </div>
+        <div class="sub-box">
+          <h3>بطاقة Mastercard</h3>
+          <p>تبدأ بأول رقمين ضمن النطاق <code>51</code> إلى <code>55</code>، أو بأول أربعة أرقام ضمن النطاق الحديث <code>2221</code> إلى <code>2720</code>، وطولها <code>16</code> خانة ورمزها <code>3</code> خانات.</p>
+        </div>
+      </div>
+      <div class="sub-box teal-box" style="margin-top: 14px;">
+        <h3>كيف يخدمنا BIN في CardShield AI؟</h3>
+        <p style="margin-bottom: 0;">
+          يحدد الشبكة الأولية، ويكتشف أرقام الاختبار المعروفة (مثل نطاقات التجربة أو Sandbox التي لا تمثل بطاقات تداول عادية)، ويتحقق من انسجام البادئة مع طول البطاقة وعدد خانات CVV.
+        </p>
+      </div>
+      <div class="quote-box">
+        <span class="label">إجابة جاهزة للجنة</span>
+        "الفيزا تبدأ بـ 4، والماستر تبدأ من 51 إلى 55 أو من 2221 إلى 2720، والـ BIN هو أول أرقام البطاقة من اليسار الذي يحدد الهوية ويكشف بطاقات الاختبار المعروفة لرفع التنبيه عند الحاجة."
+      </div>
+    </section>
+
+    <!-- 3. CVV, Holder Name & Statistical Distribution -->
+    <section id="fields-stats" class="card">
+      <div class="section-head">
+        <span class="num-pill amber">3</span>
+        <h2>أهمية رمز CVV واسم حامل البطاقة والتوزيع الإحصائي</h2>
+      </div>
+      <div class="grid-2">
+        <div class="sub-box">
+          <h3>رمز الأمان (CVV / CVC)</h3>
+          <p>يفحص طول الرمز (<code>3</code> خانات لـ Visa وMastercard و<code>4</code> خانات لـ American Express) وينبّه للرموز البديهية أو المكررة مثل <code>000</code> أو <code>123</code>.</p>
+        </div>
+        <div class="sub-box">
+          <h3>اسم حامل البطاقة</h3>
+          <p>يكتشف القيم الوهمية والاختبارية الشائعة مثل <code>TEST</code> أو <code>JOHN DOE</code> أو <code>CARDHOLDER</code> التي تظهر بكثرة في الإدخالات التجريبية أو الآلية.</p>
+        </div>
+      </div>
+      <div class="sub-box amber-box" style="margin-top: 14px;">
+        <h3>التوزيع الإحصائي الطبيعي والأنماط</h3>
+        <p style="margin-bottom: 0;">
+          يراقب النظام مدى تنوع الأرقام داخل البطاقة (الإنتروبيا) واكتشاف التسلسلات أو التكرار المفرط مثل <code>123456</code> أو <code>111111</code>. التوزيع الطبيعي المتنوع لا يضيف نقاط اشتباه، بينما الأنماط الاصطناعية ترفع نسبة الغش.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. Synthetic Transaction Data -->
+    <section id="synthetic" class="card">
+      <div class="section-head">
+        <span class="num-pill">4</span>
+        <h2>بيانات معاملات اصطناعية لاختبار النظام</h2>
+      </div>
+      <p>
+        لضمان اختبار آمن ومنضبط دون الاعتماد على بيانات بنكية حقيقية، نستخدم <strong>مجموعة معاملات اصطناعية</strong> مصممة لتغطية الحالات السليمة والاختبارية والاحتيالية:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المعاملة</th>
+              <th>نموذج الرقم</th>
+              <th>الشبكة / BIN</th>
+              <th>CVV</th>
+              <th>الاسم</th>
+              <th>الصلاحية</th>
+              <th>التصنيف المرجعي</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TX-01</strong></td>
+              <td><code>4532xxxxxxxx1234</code></td>
+              <td>Visa (<code>4532</code>)</td>
+              <td><code>3</code> خانات</td>
+              <td>اسم طبيعي</td>
+              <td>سارية</td>
+              <td><span class="tag tag-ok">سليمة</span></td>
+            </tr>
+            <tr>
+              <td><strong>TX-02</strong></td>
+              <td><code>5413xxxxxxxx5678</code></td>
+              <td>Mastercard (<code>5413</code>)</td>
+              <td><code>3</code> خانات</td>
+              <td>اسم طبيعي</td>
+              <td>سارية</td>
+              <td><span class="tag tag-ok">سليمة</span></td>
+            </tr>
+            <tr>
+              <td><strong>TX-03</strong></td>
+              <td><code>4242xxxxxxxx4242</code></td>
+              <td>Test BIN (<code>424242</code>)</td>
+              <td><code>3</code> خانات</td>
+              <td><code>TEST</code></td>
+              <td>سارية</td>
+              <td><span class="tag tag-warn">اختبارية / مشبوهة</span></td>
+            </tr>
+            <tr>
+              <td><strong>TX-04</strong></td>
+              <td><code>4999xxxxxxxx9999</code></td>
+              <td>فشل Luhn</td>
+              <td><code>000</code></td>
+              <td><code>JOHN DOE</code></td>
+              <td>منتهية</td>
+              <td><span class="tag tag-bad">احتيالية</span></td>
+            </tr>
+            <tr>
+              <td><strong>TX-05</strong></td>
+              <td><code>1234561234561234</code></td>
+              <td>تسلسل وأنماط</td>
+              <td><code>123</code></td>
+              <td><code>CARDHOLDER</code></td>
+              <td>غير منطقية</td>
+              <td><span class="tag tag-bad">احتيالية</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Classification Reasons -->
+    <section id="reasons" class="card">
+      <div class="section-head">
+        <span class="num-pill emerald">5</span>
+        <h2>توضيح أسباب تصنيف كل معاملة</h2>
+      </div>
+      <p>
+        لا يكتفي النظام بإظهار نتيجة أو نسبة مئوية فقط، بل يرفق لكل معاملة <strong>تفسيراً واضحاً للأسباب</strong> التي رفعت أو خفضت درجة الخطورة:
+      </p>
+      <div class="grid-2">
+        <div class="sub-box emerald-box">
+          <h3>أسباب تصنيف المعاملة السليمة</h3>
+          <p style="margin-bottom: 0;">
+            اجتياز اختبار <strong>Luhn</strong>، تطابق بادئة الشبكة مع طول الرقم و<code>CVV</code>، غياب التسلسلات أو التكرار المريب، وتوفر تاريخ صلاحية سارٍ واسم غير وهمي.
+          </p>
+        </div>
+        <div class="sub-box amber-box">
+          <h3>أسباب تصنيف المعاملة الاختبارية / المشبوهة</h3>
+          <p style="margin-bottom: 0;">
+            ظهور رقم ضمن نطاقات <strong>BIN</strong> الخاصة بالاختبار التجريبي، أو إدخال اسم اختباري مثل <code>TEST</code>، مما ينبه المستخدم أن المعاملة تجريبية أو غير اعتيادية.
+          </p>
+        </div>
+      </div>
+      <div class="sub-box rose-box" style="margin-top: 14px;">
+        <h3>أسباب تصنيف المعاملة الاحتيالية / عالية الخطورة</h3>
+        <p style="margin-bottom: 0;">
+          تراكم مخالفات متعددة مثل: فشل خوارزمية <strong>Luhn</strong>، أو وجود تسلسلات وأنماط متكررة وانخفاض التنوع الإحصائي، أو استخدام رموز مثل <code>000</code> / <code>123</code>، أو أسماء مثل <code>JOHN DOE</code>، أو صلاحية منتهية/غير منطقية.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Benchmark Comparison -->
+    <section id="benchmark" class="card">
+      <div class="section-head">
+        <span class="num-pill teal">6</span>
+        <h2>مقارنة بين نتائج النظام والبيانات المرجعية</h2>
+      </div>
+      <p>
+        نُقارن مخرجات النظام (الفئة والدرجة التقديرية للخطورة) مع <strong>البيانات المرجعية (Reference / Ground Truth)</strong> المتفق عليها مسبقاً لكل معاملة اختبارية:
+      </p>
+      <ul class="clean-list">
+        <li><strong>تطابق مباشر:</strong> عندما يتطابق قرار النظام مع التصنيف المرجعي المتوقع (سليمة، اختبارية/مشبوهة، أو احتيالية).</li>
+        <li><strong>فروق طفيفة قابلة للتفسير:</strong> إذا أبدت بطاقة ذات بنية سليمة تذبذباً بسيطاً بسبب تكرر أرقام معينة أو نمط شكلي، نوضح للجنة أن النظام يعمل بمنطق <strong>الأوزان التراكمية الوقائية</strong> لتفادي تفويت الحالات المشبوهة، مع إظهار السبب بوضوح.</li>
+      </ul>
+    </section>
+
+    <!-- 7. Accuracy & False Positive Rate -->
+    <section id="metrics" class="card">
+      <div class="section-head">
+        <span class="num-pill rose">7</span>
+        <h2>دقة النموذج ومعدل الإنذارات الخاطئة على مجموعة اختبار مستقلة</h2>
+      </div>
+      <p>
+        عند تقييم النظام على <strong>مجموعة اختبار مستقلة</strong> لم تُستخدم في ضبط أو تجربة الحالات الأولية، نعرض المؤشرات التالية بوضوح حسب طبيعة الآلية المعتمدة:
+      </p>
+      <div class="grid-2">
+        <div class="sub-box">
+          <h3>في حال الاعتماد على القواعد والتحليل الإحصائي</h3>
+          <p style="margin-bottom: 0;">
+            نوضح أن النظام يعتمد على قواعد تحقق حتمية وتحليل إحصائي موزونة (وليس نموذج تعلم آلي مدرباً على سجل معاملات تاريخية)، ونحسب <strong>نسبة التطابق مع المرجع</strong> و<strong>معدل الإنذارات الخاطئة (False Positive Rate)</strong>؛ أي نسبة البطاقات السليمة التي حصلت على تنبيه أو رفع خطر بالخطأ.
+          </p>
+        </div>
+        <div class="sub-box">
+          <h3>في حال دمج نموذج تعلم آلي</h3>
+          <p style="margin-bottom: 0;">
+            نقيس على مجموعة اختبار مستقلة: <strong>الدقة (Accuracy)</strong> كنسبة القرارات الصحيحة من إجمالي الاختبار، و<strong>معدل الإنذارات الخاطئة (False Positive Rate)</strong> كنسبة الحالات السليمة المصنفة خطأً كمشبوهة أو احتيالية، لأن تقليله يحمي المستخدمين الحقيقيين من التعطيل غير المبرر.
+          </p>
+        </div>
+      </div>
+      <div class="quote-box">
+        <span class="label">إجابة جاهزة للجنة</span>
+        "اختبرنا النظام على بيانات اصطناعية مع توضيح أسباب كل تصنيف ومقارنتها بالبيانات المرجعية، وعرضنا نسبة التطابق/الدقة ومعدل الإنذارات الخاطئة على مجموعة اختبار مستقلة لبيان كفاءة النظام وتقليل إزعاج الحالات السليمة."
+      </div>
+    </section>
+
+    <footer>
+      ملزمة مشروع CardShield AI — إعداد: رضوان وائل (رضوان الربيعي) ومؤمل وليد
+    </footer>
+  </div>
+</body>
+</html>
