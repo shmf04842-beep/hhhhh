@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MasterLeague • فانتازي الدوري الإنجليزي الممتاز 2026–27</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #140524;
+      --bg-mid: #280946;
+      --bg-glow-purple: #6e168a;
+      --bg-glow-green: #00d97e;
+      --panel-bg: rgba(34, 9, 58, 0.88);
+      --panel-card: rgba(47, 13, 79, 0.82);
+      --panel-border: rgba(255, 255, 255, 0.14);
+      --text-main: #ffffff;
+      --text-muted: #d8c8eb;
+      --neon-green: #00ff88;
+      --neon-green-dark: #00b862;
+      --accent-purple: #a855f7;
+      --danger: #ef4444;
+      --pitch-a: #167a3b;
+      --pitch-b: #126631;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Cairo', sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(168, 85, 247, 0.42), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(0, 255, 136, 0.22), transparent 36%),
+        radial-gradient(circle at 50% 82%, rgba(110, 22, 138, 0.48), transparent 48%),
+        linear-gradient(155deg, #120321 0%, #240740 48%, #18052c 100%);
+      background-attachment: fixed;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.08;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.45) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .app-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 14px 104px;
+    }
+
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-bottom: 3px solid var(--neon-green);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.28rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--neon-green);
+      font-weight: 700;
+    }
+
+    .account-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(0, 255, 136, 0.4);
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .account-chip.admin-role {
+      background: var(--neon-green);
+      color: #140524;
+      border-color: var(--neon-green);
+    }
+
+    .summary-three-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 560px) {
+      .summary-three-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .summary-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .summary-card-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .summary-card-val {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: var(--neon-green);
+    }
+
+    .section-panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(12px);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--panel-border);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .section-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-green {
+      background: var(--neon-green);
+      color: #140524;
+    }
+
+    .btn-green:hover {
+      background: var(--neon-green-dark);
+      color: #ffffff;
+    }
+
+    .btn-purple {
+      background: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .btn-purple:hover {
+      background: #9333ea;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-color: var(--panel-border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--neon-green);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.3);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    input, select, textarea {
+      background: rgba(18, 4, 33, 0.82);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--neon-green);
+    }
+
+    .pitch-box {
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--pitch-a) 0px,
+        var(--pitch-a) 62px,
+        var(--pitch-b) 62px,
+        var(--pitch-b) 124px
+      );
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      border-radius: var(--radius-md);
+      padding: 18px 10px;
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+    }
+
+    .pitch-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .slot-card {
+      width: 126px;
+      background: rgba(22, 5, 40, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+      position: relative;
+    }
+
+    .slot-card.filled {
+      border-color: var(--neon-green);
+    }
+
+    .cap-badge {
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.74rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid #ffffff;
+    }
+
+    .cap-c {
+      background: var(--neon-green);
+      color: #140524;
+    }
+
+    .cap-vc {
+      background: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .player-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      margin: 4px auto 6px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.88rem;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .slot-name {
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slot-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .slot-btns {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .bench-strip {
+      margin-top: 14px;
+      background: var(--panel-card);
+      border: 1.5px dashed var(--neon-green);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .market-filters {
+      display: grid;
+      grid-template-columns: 1fr 140px 170px;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .market-filters {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+    }
+
+    .market-player-card {
+      background: var(--panel-card);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--panel-border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background: rgba(168, 85, 247, 0.25);
+      color: var(--neon-green);
+      font-weight: 900;
+      text-align: right;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--panel-border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      background: rgba(26, 7, 45, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      white-space: nowrap;
+    }
+
+    tr:hover td {
+      background: rgba(168, 85, 247, 0.14);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .status-ft {
+      background: rgba(0, 255, 136, 0.16);
+      color: var(--neon-green);
+      border: 1px solid rgba(0, 255, 136, 0.4);
+    }
+
+    .status-ns {
+      background: rgba(168, 85, 247, 0.22);
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+    }
+
+    .sub-tabs-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .taskbar-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 950;
+      background: rgba(18, 4, 33, 0.95);
+      border-top: 2px solid var(--neon-green);
+      backdrop-filter: blur(14px);
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (max-width: 720px) {
+      .taskbar-dock {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .app-wrapper {
+        padding-bottom: 122px;
+      }
+    }
+
+    .taskbar-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.15s ease;
+    }
+
+    .taskbar-btn:hover {
+      color: #ffffff;
+      border-color: var(--neon-green);
+    }
+
+    .taskbar-btn.active {
+      background: var(--neon-green);
+      color: #140524;
+      border-color: var(--neon-green);
+    }
+
+    .entry-gate-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.45), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0, 255, 136, 0.22), transparent 42%),
+        linear-gradient(150deg, #120321 0%, #240740 55%, #140424 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .entry-gate-box {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(31, 8, 54, 0.96);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-top: 4px solid var(--neon-green);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 2147483640;
+      background: #140524;
+      color: var(--neon-green);
+      border: 1.5px solid var(--neon-green);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .lock-banner {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body style="background-color:#140524; color:#ffffff; font-family:'Cairo',sans-serif;">
+  <!-- بوابة مفتاح الدخول المسبق -->
+  <div id="siteEntryGate" class="entry-gate-backdrop" style="background-color:#140524; color:#ffffff;" role="dialog" aria-modal="true">
+    <div class="entry-gate-box" style="background-color:#1f0836; color:#ffffff; border-top:4px solid #00ff88;">
+      <div style="margin-bottom:10px;">
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+          <path d="M22 12L26 20L32 10L38 20L42 12L40 23H24L22 12Z" fill="#FFFFFF"/>
+          <circle cx="32" cy="33" r="10" stroke="#00FF88" stroke-width="2.8"/>
+          <path d="M12 48L22 27L32 39L42 27L52 48" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1 style="font-size:1.25rem; font-weight:900; margin-bottom:6px;">MasterLeague 2026–27</h1>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">أدخل مفتاح الدخول لفتح التطبيق وحسابك المحفوظ.</p>
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <input id="siteAccessKeyInput" name="site_access_key" type="password" autocomplete="current-password" list="accessKeysDatalist" placeholder="مفتاح الدخول..." style="flex:1;" onkeydown="if(event.key==='Enter') verifySiteAccessKey()" />
+        <button type="button" class="btn btn-ghost btn-sm" onclick="toggleSiteAccessKeyVis()">إظهار</button>
+      </div>
+      <button type="button" class="btn btn-green" style="width:100%;" onclick="verifySiteAccessKey()">دخول</button>
+      <div id="siteAccessKeyErr" class="hidden" style="margin-top:10px; color:#fca5a5; font-size:0.82rem; font-weight:800;">مفتاح الدخول غير صحيح</div>
+    </div>
+  </div>
+
+  <div id="mainAppContainer" class="app-wrapper">
+    <!-- الهيدر العلوي -->
+    <header class="top-header">
+      <div class="brand-box">
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M22 12L26 20L32 10L38 20L42 12L40 23H24L22 12Z" fill="#FFFFFF"/>
+          <circle cx="32" cy="33" r="10" stroke="#00FF88" stroke-width="2.8"/>
+          <path d="M12 48L22 27L32 39L42 27L52 48" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="brand-title">MasterLeague • 2026–27</div>
+          <div class="brand-sub" id="headerSubInfo">الجولة 1 • السوق مفتوح</div>
+        </div>
+      </div>
+      <div id="accountRoleBadge" class="account-chip">حساب العضو</div>
+    </header>
+
+    <!-- الخانة الأولى: تظهر فيها فقط عدد اللاعبين والميزانية والترتيب -->
+    <section class="summary-three-strip" aria-label="ملخص الفريق">
+      <div class="summary-card">
+        <div class="summary-card-label">عدد اللاعبين</div>
+        <div class="summary-card-val" id="summaryPlayersCount">0 / 8</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-label">الميزانية</div>
+        <div class="summary-card-val" id="summaryBudget">100.0m</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-label">الترتيب</div>
+        <div class="summary-card-val" id="summaryRank">#1</div>
+      </div>
+    </section>
+
+    <!-- 1. خانة التشكيلة -->
+    <section id="view-squad" class="section-panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">التشكيلة</h2>
+          <p class="section-desc">7 لاعبين أساسيين في الملعب + لاعب احتياط واحد فقط (المجموع 8 لاعبين).</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <select id="teamSwitcherSelect" onchange="switchActiveTeam(this.value)"></select>
+          <input id="teamNameInput" name="team_name" type="text" autocomplete="organization" placeholder="اسم الفريق..." style="width:165px;" />
+          <button class="btn btn-green btn-sm" onclick="saveTeamName()">حفظ الاسم</button>
+          <button class="btn btn-purple btn-sm" onclick="createNewTeamForAccount()">فريق جديد</button>
+          <button class="btn btn-danger btn-sm" onclick="clearCurrentSquad()">تفريغ</button>
+        </div>
+      </div>
+
+      <div id="squadMarketLockNotice" class="lock-banner hidden">السوق مغلق حالياً من قِبل المشرف — التعديلات على التشكيلة متوقفة للعضو.</div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px; align-items:flex-end;">
+        <div style="display:flex; flex-direction:column; gap:4px; min-width:190px;">
+          <label style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">الخطة (7 أساسيين)</label>
+          <select id="formationSelect" onchange="changeFormation(this.value)">
+            <option value="3-2-1">3-2-1 (1 حارس، 3 دفاع، 2 وسط، 1 هجوم)</option>
+            <option value="2-3-1">2-3-1 (1 حارس، 2 دفاع، 3 وسط، 1 هجوم)</option>
+            <option value="3-1-2">3-1-2 (1 حارس، 3 دفاع، 1 وسط، 2 هجوم)</option>
+          </select>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px; min-width:180px;">
+          <label style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">القائد (C • مضاعفة 2x)</label>
+          <select id="captainSelect" onchange="selectCaptainFromDropdown(this.value)"></select>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px; min-width:180px;">
+          <label style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">نائب القائد (VC)</label>
+          <select id="viceCaptainSelect" onchange="selectViceCaptainFromDropdown(this.value)"></select>
+        </div>
+      </div>
+
+      <div id="pitchArea" class="pitch-box"></div>
+      <div id="benchArea" class="bench-strip"></div>
+    </section>
+
+    <!-- 2. خانة شراء اللاعبين -->
+    <section id="view-market" class="section-panel hidden">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">شراء اللاعبين</h2>
+          <p class="section-desc">اختر لاعبي الدوري الإنجليزي الممتاز 2026–27 ضمن الميزانية (100.0m) وبحد أقصى 3 لاعبين من كل نادٍ.</p>
+        </div>
+        <span id="marketCountText" class="section-desc"></span>
+      </div>
+
+      <div id="marketLockNotice" class="lock-banner hidden">السوق مغلق حالياً — لا يمكن شراء أو إزالة اللاعبين حتى يفتحه المشرف.</div>
+
+      <div class="market-filters">
+        <input id="marketSearchInput" name="market_search" type="text" autocomplete="off" list="clubNamesDatalist" placeholder="ابحث باسم اللاعب أو النادي..." oninput="renderMarket()" />
+        <select id="marketPosFilter" onchange="renderMarket()">
+          <option value="ALL">كل المراكز</option>
+          <option value="GK">حارس (GK)</option>
+          <option value="DEF">دفاع (DEF)</option>
+          <option value="MID">وسط (MID)</option>
+          <option value="FWD">هجوم (FWD)</option>
+        </select>
+        <select id="marketClubFilter" onchange="renderMarket()">
+          <option value="ALL">كل الأندية (20)</option>
+        </select>
+      </div>
+
+      <div id="marketPlayersGrid" class="players-grid"></div>
+    </section>
+
+    <!-- 3. خانة ترتيب لاعبي الفانتازي -->
+    <section id="view-fantasyRank" class="section-panel hidden">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">ترتيب لاعبي الفانتازي</h2>
+          <p class="section-desc">ترتيب اللاعبين والفرق حسب نقاط الجولة والإجمالي.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-green btn-sm" id="btnSubTeamsRank" onclick="switchFantasyRankMode('teams')">ترتيب الفرق</button>
+          <button class="btn btn-ghost btn-sm" id="btnSubPlayersRank" onclick="switchFantasyRankMode('players')">ترتيب اللاعبين</button>
+        </div>
+      </div>
+
+      <div id="fantasyTeamsTableWrap" class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>الفريق</th>
+              <th>المدير</th>
+              <th>الخطة</th>
+              <th>نقاط الجولة</th>
+              <th>الإجمالي</th>
+            </tr>
+          </thead>
+          <tbody id="fantasyTeamsBody"></tbody>
+        </table>
+      </div>
+
+      <div id="fantasyPlayersTableWrap" class="table-wrap hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>اللاعب</th>
+              <th>النادي</th>
+              <th>المركز</th>
+              <th>السعر</th>
+              <th>نقاط الجولة</th>
+              <th>الإجمالي</th>
+            </tr>
+          </thead>
+          <tbody id="fantasyPlayersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. خانة ترتيب فرق الدوري الإنجليزي الحقيقي -->
+    <section id="view-eplTable" class="section-panel hidden">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">ترتيب فرق الدوري الإنجليزي الحقيقي (2026–27)</h2>
+          <p class="section-desc" id="eplSyncMetaText">يتحدث تلقائياً عند رفع ملف JSON أو تحديث النتائج/النقاط.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="btn btn-green btn-sm" onclick="syncEplTableAuto(true)">تحديث تلقائي الآن</button>
+          <button class="btn btn-ghost btn-sm" onclick="simulateMatchdayUpdate()">محاكاة جولة</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>النادي</th>
+              <th>لعب</th>
+              <th>فوز</th>
+              <th>تعادل</th>
+              <th>خسارة</th>
+              <th>له</th>
+              <th>عليه</th>
+              <th>الفارق</th>
+              <th>النقاط</th>
+            </tr>
+          </thead>
+          <tbody id="eplTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. خانة تاريخ مباريات الدوري الإنجليزي -->
+    <section id="view-fixtures" class="section-panel hidden">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">تاريخ مباريات الدوري الإنجليزي (2026–27)</h2>
+          <p class="section-desc">جدول الجولات والنتائج والمواعيد بتوقيت بغداد (AST) — يتحدث تلقائياً مع ملف JSON أو محاكاة الجولة.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <select id="fixtureGwFilter" onchange="renderFixtures()">
+            <option value="ALL">كل الجولات (1–38)</option>
+          </select>
+          <input id="fixtureSearchInput" name="fixture_search" type="text" autocomplete="off" list="clubNamesDatalist" placeholder="ابحث عن فريق..." oninput="renderFixtures()" style="width:170px;" />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الجولة</th>
+              <th>التاريخ</th>
+              <th>الوقت (AST)</th>
+              <th>المباراة</th>
+              <th>النتيجة / الحالة</th>
+              <th>الملعب</th>
+            </tr>
+          </thead>
+          <tbody id="fixturesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. خانة الحساب والإشراف (تضم الحساب الدائم + خيار إضافة ملف JSON + تحكم المشرف) -->
+    <section id="view-accountAdmin" class="section-panel hidden">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">الحساب والإشراف والإعدادات</h2>
+          <p class="section-desc">حسابك وفرقك محفوظة دائماً على هذا الجهاز، ومع خيار إضافة ملف JSON لتحديث الجدول والمباريات تلقائياً.</p>
+        </div>
+      </div>
+
+      <!-- بيانات الحساب الدائم -->
+      <div class="section-panel" style="background:var(--panel-card); margin-bottom:16px;">
+        <h3 style="font-size:1rem; font-weight:900; color:var(--neon-green); margin-bottom:10px;">حساب المستخدم الدائم</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:12px;">
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <label style="font-size:0.8rem; color:var(--text-muted);">اسم المستخدم</label>
+            <input id="permUsernameInput" name="username" type="text" autocomplete="username" placeholder="اكتب اسمك..." />
+          </div>
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <label style="font-size:0.8rem; color:var(--text-muted);">معرّف الحساب الثابت</label>
+            <input id="permAccountIdInput" type="text" readonly />
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-green btn-sm" onclick="savePermanentUserProfile()">حفظ الحساب بشكل دائم</button>
+          <button class="btn btn-ghost btn-sm" onclick="exportAccountBackupJson()">تصدير نسخة JSON</button>
+          <button class="btn btn-ghost btn-sm" onclick="lockEntryGateNow()">قفل البوابة</button>
+        </div>
+      </div>
+
+      <!-- خيار إضافة ملف JSON لترتيب الدوري والمباريات -->
+      <div class="section-panel" style="background:var(--panel-card); margin-bottom:16px;">
+        <h3 style="font-size:1rem; font-weight:900; color:var(--neon-green); margin-bottom:6px;">إضافة ملف JSON للترتيب والمباريات</h3>
+        <p class="section-desc" style="margin-bottom:12px;">ارفع ملف <code style="color:var(--neon-green);">.json</code> يحتوي على مصفوفة <code style="color:var(--neon-green);">standings</code> و/أو <code style="color:var(--neon-green);">fixtures</code> أو الصق نص JSON لتحديث الجدول والتاريخ تلقائياً.</p>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+          <input id="jsonFileUploadInput" type="file" accept=".json,application/json" onchange="handleJsonFileUpload(event)" />
+          <button class="btn btn-green btn-sm" onclick="applyJsonTextInput()">تطبيق JSON الملصق</button>
+          <button class="btn btn-ghost btn-sm" onclick="fillSampleJsonTemplate()">إدراج نموذج JSON</button>
+        </div>
+
+        <textarea id="jsonRawTextarea" rows="5" style="width:100%;" placeholder='{"standings":[{"clubId":"ARS","played":11,"won":9,"drawn":1,"lost":1,"gf":17,"ga":7,"pts":28}],"fixtures":[{"gw":13,"date":"2026-12-05","timeAst":"18:00","home":"ARS","away":"CHE","score":"لم تبدأ","status":"NS","venue":"الإمارات"}]}'></textarea>
+      </div>
+
+      <!-- دخول المشرف والتحكم الفعلي -->
+      <div class="section-panel" style="background:var(--panel-card);">
+        <h3 style="font-size:1rem; font-weight:900; color:var(--neon-green); margin-bottom:10px;">تسجيل دخول المشرف</h3>
+
+        <div id="supervisorLoginForm" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <input id="supervisorPassInput" type="password" placeholder="أدخل كلمة سر المشرف..." style="width:230px;" onkeydown="if(event.key==='Enter') loginAsSupervisor()" />
+          <button class="btn btn-purple" onclick="loginAsSupervisor()">دخول المشرف</button>
+        </div>
+
+        <div id="supervisorControlsPanel" class="hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+            <span style="color:var(--neon-green); font-weight:800; font-size:0.88rem;">تم التحقق من صلاحية المشرف</span>
+            <button class="btn btn-ghost btn-sm" onclick="logoutSupervisorToMember()">العودة لوضع العضو</button>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin-bottom:16px;">
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <label style="font-size:0.8rem; color:var(--text-muted);">حالة السوق الفعليّة</label>
+              <select id="adminMarketStatusSelect" onchange="applyRealMarketStatus(this.value)">
+                <option value="OPEN">مفتوح (الشراء والبيع متاحان)</option>
+                <option value="LOCKED">مغلق فعلياً (إيقاف التعديلات)</option>
+              </select>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <label style="font-size:0.8rem; color:var(--text-muted);">رقم الجولة (1–38)</label>
+              <div style="display:flex; gap:6px;">
+                <input id="adminGwInput" type="number" min="1" max="38" style="width:85px;" />
+                <button class="btn btn-green btn-sm" onclick="applyRealGameweekChange()">تطبيق</button>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <label style="font-size:0.8rem; color:var(--text-muted);">تغيير كلمة سر المشرف</label>
+              <div style="display:flex; gap:6px;">
+                <input id="adminNewPassInput" type="text" placeholder="كلمة سر جديدة..." style="width:140px;" />
+                <button class="btn btn-purple btn-sm" onclick="applyRealPasswordChange()">حفظ</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+            <button class="btn btn-green btn-sm" onclick="distributeRoundPointsNow()">توزيع نقاط الجولة على الفرق</button>
+            <button class="btn btn-danger btn-sm" onclick="resetLeagueDataKeepAccount()">إعادة ضبط بيانات الدوري</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>اللاعب</th>
+                  <th>النادي</th>
+                  <th>نقاط الجولة</th>
+                  <th>الإجمالي</th>
+                </tr>
+              </thead>
+              <tbody id="adminPlayersPointsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- شريط المهام السفلي الثابت بدون إيموجيات -->
+  <nav class="taskbar-dock" aria-label="شريط المهام">
+    <button id="dock-squad" class="taskbar-btn active" onclick="openMainView('squad')">التشكيلة</button>
+    <button id="dock-market" class="taskbar-btn" onclick="openMainView('market')">شراء اللاعبين</button>
+    <button id="dock-fantasyRank" class="taskbar-btn" onclick="openMainView('fantasyRank')">ترتيب الفانتازي</button>
+    <button id="dock-eplTable" class="taskbar-btn" onclick="openMainView('eplTable')">الدوري الإنجليزي</button>
+    <button id="dock-fixtures" class="taskbar-btn" onclick="openMainView('fixtures')">تاريخ المباريات</button>
+    <button id="dock-accountAdmin" class="taskbar-btn" onclick="openMainView('accountAdmin')">الحساب والإشراف</button>
+  </nav>
+
+  <div id="appToast" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script>
+    const DB_KEY = "masterleague_2026_27_permanent_v10";
+    const GATE_KEY = "masterleague_2026_27_gate_verified";
+    const SITE_KEYS = ["ML000000", "Ms2026"];
+    const DEFAULT_ADMIN_PASS = "1122334455qwert";
+
+    const CLUBS = [
+      { id: "ARS", name: "آرسنال", primary: "#ef4444", secondary: "#ffffff" },
+      { id: "BHA", name: "برايتون", primary: "#0284c7", secondary: "#ffffff" },
+      { id: "MCI", name: "مانشستر سيتي", primary: "#38bdf8", secondary: "#0f172a" },
+      { id: "LIV", name: "ليفربول", primary: "#dc2626", secondary: "#fef08a" },
+      { id: "BOU", name: "بورنموث", primary: "#e11d48", secondary: "#ffffff" },
+      { id: "BRE", name: "برينتفورد", primary: "#dc2626", secondary: "#ffffff" },
+      { id: "LEE", name: "ليدز يونايتد", primary: "#f8fafc", secondary: "#1e3a8a" },
+      { id: "TOT", name: "توتنهام هوتسبير", primary: "#e2e8f0", secondary: "#1e293b" },
+      { id: "HUL", name: "هال سيتي", primary: "#f59e0b", secondary: "#0f172a" },
+      { id: "EVE", name: "إيفرتون", primary: "#1e40af", secondary: "#ffffff" },
+      { id: "CHE", name: "تشيلسي", primary: "#2563eb", secondary: "#ffffff" },
+      { id: "NEW", name: "نيوكاسل يونايتد", primary: "#1e293b", secondary: "#f8fafc" },
+      { id: "AVL", name: "أستون فيلا", primary: "#7c2d12", secondary: "#38bdf8" },
+      { id: "NFO", name: "نوتينغهام فورست", primary: "#b91c1c", secondary: "#ffffff" },
+      { id: "IPS", name: "إيبسويتش تاون", primary: "#2563eb", secondary: "#ffffff" },
+      { id: "COV", name: "كوفنتري سيتي", primary: "#0ea5e9", secondary: "#ffffff" },
+      { id: "FUL", name: "فولهام", primary: "#334155", secondary: "#ffffff" },
+      { id: "SUN", name: "سندرلاند", primary: "#dc2626", secondary: "#ffffff" },
+      { id: "MUN", name: "مانشستر يونايتد", primary: "#b91c1c", secondary: "#fde047" },
+      { id: "CRY", name: "كريستال بالاس", primary: "#1d4ed8", secondary: "#dc2626" }
+    ];
+
+    const INITIAL_EPL_STANDINGS = [
+      { clubId: "ARS", played: 11, won: 9, drawn: 1, lost: 1, gf: 17, ga: 7, pts: 28 },
+      { clubId: "BHA", played: 12, won: 7, drawn: 1, lost: 4, gf: 26, ga: 10, pts: 22 },
+      { clubId: "MCI", played: 11, won: 7, drawn: 1, lost: 3, gf: 22, ga: 14, pts: 22 },
+      { clubId: "LIV", played: 12, won: 6, drawn: 4, lost: 2, gf: 19, ga: 11, pts: 22 },
+      { clubId: "BOU", played: 12, won: 6, drawn: 3, lost: 3, gf: 20, ga: 15, pts: 21 },
+      { clubId: "BRE", played: 12, won: 5, drawn: 5, lost: 2, gf: 24, ga: 11, pts: 20 },
+      { clubId: "LEE", played: 12, won: 5, drawn: 5, lost: 2, gf: 17, ga: 9, pts: 20 },
+      { clubId: "TOT", played: 12, won: 5, drawn: 3, lost: 4, gf: 14, ga: 11, pts: 18 },
+      { clubId: "HUL", played: 12, won: 4, drawn: 5, lost: 3, gf: 16, ga: 13, pts: 17 },
+      { clubId: "EVE", played: 12, won: 4, drawn: 5, lost: 3, gf: 13, ga: 15, pts: 17 },
+      { clubId: "CHE", played: 12, won: 5, drawn: 1, lost: 6, gf: 22, ga: 23, pts: 16 },
+      { clubId: "NEW", played: 12, won: 4, drawn: 4, lost: 4, gf: 16, ga: 18, pts: 16 },
+      { clubId: "AVL", played: 12, won: 3, drawn: 6, lost: 3, gf: 16, ga: 19, pts: 15 },
+      { clubId: "NFO", played: 12, won: 3, drawn: 3, lost: 6, gf: 12, ga: 17, pts: 12 },
+      { clubId: "IPS", played: 12, won: 3, drawn: 3, lost: 6, gf: 17, ga: 24, pts: 12 },
+      { clubId: "COV", played: 12, won: 4, drawn: 0, lost: 8, gf: 13, ga: 24, pts: 12 },
+      { clubId: "FUL", played: 12, won: 2, drawn: 5, lost: 5, gf: 12, ga: 15, pts: 11 },
+      { clubId: "SUN", played: 12, won: 2, drawn: 3, lost: 7, gf: 8, ga: 19, pts: 9 },
+      { clubId: "MUN", played: 12, won: 1, drawn: 5, lost: 6, gf: 14, ga: 27, pts: 8 },
+      { clubId: "CRY", played: 12, won: 2, drawn: 1, lost: 9, gf: 14, ga: 30, pts: 7 }
+    ];
+
+
+    const TEAM_NAME_TO_CLUB_ID = {
+      "Arsenal FC": "ARS",
+      "Brighton & Hove Albion FC": "BHA",
+      "Manchester City FC": "MCI",
+      "Liverpool FC": "LIV",
+      "AFC Bournemouth": "BOU",
+      "Brentford FC": "BRE",
+      "Leeds United FC": "LEE",
+      "Tottenham Hotspur FC": "TOT",
+      "Hull City AFC": "HUL",
+      "Everton FC": "EVE",
+      "Chelsea FC": "CHE",
+      "Newcastle United FC": "NEW",
+      "Aston Villa FC": "AVL",
+      "Nottingham Forest FC": "NFO",
+      "Ipswich Town FC": "IPS",
+      "Coventry City FC": "COV",
+      "Fulham FC": "FUL",
+      "Sunderland AFC": "SUN",
+      "Manchester United FC": "MUN",
+      "Crystal Palace FC": "CRY"
+    };
+
+    function mapTeamNameToId(name) {
+      if (!name) return "ARS";
+      if (TEAM_NAME_TO_CLUB_ID[name]) return TEAM_NAME_TO_CLUB_ID[name];
+      const lower = name.toLowerCase();
+      if (lower.includes("arsenal")) return "ARS";
+      if (lower.includes("brighton")) return "BHA";
+      if (lower.includes("manchester city")) return "MCI";
+      if (lower.includes("liverpool")) return "LIV";
+      if (lower.includes("bournemouth")) return "BOU";
+      if (lower.includes("brentford")) return "BRE";
+      if (lower.includes("leeds")) return "LEE";
+      if (lower.includes("tottenham")) return "TOT";
+      if (lower.includes("hull")) return "HUL";
+      if (lower.includes("everton")) return "EVE";
+      if (lower.includes("chelsea")) return "CHE";
+      if (lower.includes("newcastle")) return "NEW";
+      if (lower.includes("aston villa")) return "AVL";
+      if (lower.includes("nottingham")) return "NFO";
+      if (lower.includes("ipswich")) return "IPS";
+      if (lower.includes("coventry")) return "COV";
+      if (lower.includes("fulham")) return "FUL";
+      if (lower.includes("sunderland")) return "SUN";
+      if (lower.includes("manchester united")) return "MUN";
+      if (lower.includes("crystal palace")) return "CRY";
+      return "ARS";
+    }
+
+    function normalizeMatchesJsonPayload(data) {
+      const list = Array.isArray(data) ? data : (Array.isArray(data.matches) ? data.matches : []);
+      return list.map(m => {
+        const gwMatch = String(m.round || m.gw || "").match(/\d+/);
+        const gw = gwMatch ? parseInt(gwMatch[0], 10) : 1;
+        const homeId = m.home || mapTeamNameToId(m.team1 || m.homeTeam);
+        const awayId = m.away || mapTeamNameToId(m.team2 || m.awayTeam);
+        let scoreStr = "لم تبدأ";
+        let status = "NS";
+        if (m.score && typeof m.score === "object" && !Array.isArray(m.score) && Array.isArray(m.score.ft)) {
+          scoreStr = `${m.score.ft[0]} - ${m.score.ft[1]}`;
+          status = "FT";
+        } else if (Array.isArray(m.score) && m.score.length === 2 && (m.score[0] !== 0 || m.score[1] !== 0)) {
+          scoreStr = `${m.score[0]} - ${m.score[1]}`;
+          status = "FT";
+        } else if (typeof m.score === "string" && m.score.trim()) {
+          scoreStr = m.score.trim();
+          status = /\d/.test(scoreStr) ? "FT" : "NS";
+        }
+        return {
+          gw,
+          date: m.date || "",
+          timeAst: m.time || m.timeAst || "15:00",
+          home: homeId,
+          away: awayId,
+          score: scoreStr,
+          status,
+          venue: m.venue || "الدوري الإنجليزي 2026/27"
+        };
+      });
+    }
+
+
+    const EN_1_MATCHES_JSON = {"name": "English Premier League 2026/27", "matches": [{"round": "Matchday 1", "date": "2026-08-21", "time": "20:00", "team1": "Arsenal FC", "team2": "Coventry City FC", "score": {"ht": [2, 0], "ft": [3, 0]}}, {"round": "Matchday 1", "date": "2026-08-22", "time": "12:30", "team1": "Hull City AFC", "team2": "Manchester United FC", "score": {"ht": [2, 0], "ft": [2, 0]}}, {"round": "Matchday 1", "date": "2026-08-22", "time": "15:00", "team1": "Ipswich Town FC", "team2": "Sunderland AFC", "score": {"ht": [1, 1], "ft": [2, 1]}}, {"round": "Matchday 1", "date": "2026-08-22", "time": "15:00", "team1": "Nottingham Forest FC", "team2": "Leeds United FC", "score": {"ht": [0, 0], "ft": [0, 1]}}, {"round": "Matchday 1", "date": "2026-08-22", "time": "15:00", "team1": "Everton FC", "team2": "Crystal Palace FC", "score": {"ht": [1, 0], "ft": [2, 0]}}, {"round": "Matchday 1", "date": "2026-08-22", "time": "17:30", "team1": "Brentford FC", "team2": "Tottenham Hotspur FC", "score": {"ht": [2, 0], "ft": [3, 0]}}, {"round": "Matchday 1", "date": "2026-08-23", "time": "14:00", "team1": "Manchester City FC", "team2": "AFC Bournemouth", "score": {"ht": [0, 1], "ft": [2, 1]}}, {"round": "Matchday 1", "date": "2026-08-23", "time": "14:00", "team1": "Brighton & Hove Albion FC", "team2": "Aston Villa FC", "score": {"ht": [4, 0], "ft": [4, 0]}}, {"round": "Matchday 1", "date": "2026-08-23", "time": "16:30", "team1": "Newcastle United FC", "team2": "Liverpool FC", "score": {"ht": [1, 0], "ft": [2, 2]}}, {"round": "Matchday 1", "date": "2026-08-24", "time": "20:00", "team1": "Fulham FC", "team2": "Chelsea FC", "score": {"ht": [1, 2], "ft": [2, 3]}}, {"round": "Matchday 2", "date": "2026-08-28", "time": "20:00", "team1": "Crystal Palace FC", "team2": "Manchester City FC", "score": {"ht": [0, 1], "ft": [1, 4]}}, {"round": "Matchday 2", "date": "2026-08-29", "time": "12:30", "team1": "Liverpool FC", "team2": "Nottingham Forest FC", "score": {"ht": [0, 1], "ft": [2, 2]}}, {"round": "Matchday 2", "date": "2026-08-29", "time": "15:00", "team1": "AFC Bournemouth", "team2": "Everton FC", "score": {"ht": [1, 0], "ft": [1, 1]}}, {"round": "Matchday 2", "date": "2026-08-29", "time": "15:00", "team1": "Coventry City FC", "team2": "Hull City AFC", "score": {"ht": [0, 0], "ft": [0, 1]}}, {"round": "Matchday 2", "date": "2026-08-29", "time": "17:30", "team1": "Tottenham Hotspur FC", "team2": "Newcastle United FC", "score": {"ht": [0, 0], "ft": [0, 2]}}, {"round": "Matchday 2", "date": "2026-08-30", "time": "14:00", "team1": "Sunderland AFC", "team2": "Fulham FC", "score": {"ht": [0, 0], "ft": [1, 0]}}, {"round": "Matchday 2", "date": "2026-08-30", "time": "14:00", "team1": "Chelsea FC", "team2": "Brighton & Hove Albion FC", "score": {"ht": [3, 1], "ft": [4, 3]}}, {"round": "Matchday 2", "date": "2026-08-30", "time": "14:00", "team1": "Leeds United FC", "team2": "Brentford FC", "score": {"ht": [0, 1], "ft": [1, 1]}}, {"round": "Matchday 2", "date": "2026-08-30", "time": "16:30", "team1": "Manchester United FC", "team2": "Ipswich Town FC", "score": {"ht": [1, 1], "ft": [5, 2]}}, {"round": "Matchday 2", "date": "2026-08-31", "time": "20:00", "team1": "Aston Villa FC", "team2": "Arsenal FC", "score": {"ht": [0, 0], "ft": [0, 1]}}, {"round": "Matchday 3", "date": "2026-09-04", "time": "20:00", "team1": "Ipswich Town FC", "team2": "Liverpool FC", "score": {"ht": [0, 2], "ft": [0, 2]}}, {"round": "Matchday 3", "date": "2026-09-05", "time": "12:30", "team1": "Newcastle United FC", "team2": "AFC Bournemouth", "score": {"ht": [1, 2], "ft": [2, 2]}}, {"round": "Matchday 3", "date": "2026-09-05", "time": "15:00", "team1": "Nottingham Forest FC", "team2": "Tottenham Hotspur FC", "score": [0, 0]}, {"round": "Matchday 3", "date": "2026-09-05", "time": "15:00", "team1": "Manchester City FC", "team2": "Coventry City FC", "score": {"ht": [1, 0], "ft": [1, 0]}}, {"round": "Matchday 3", "date": "2026-09-05", "time": "15:00", "team1": "Brighton & Hove Albion FC", "team2": "Leeds United FC", "score": {"ht": [0, 1], "ft": [1, 1]}}, {"round": "Matchday 3", "date": "2026-09-05", "time": "15:00", "team1": "Brentford FC", "team2": "Sunderland AFC", "score": {"ht": [0, 0], "ft": [1, 1]}}, {"round": "Matchday 3", "date": "2026-09-05", "time": "15:00", "team1": "Fulham FC", "team2": "Crystal Palace FC", "score": {"ht": [2, 1], "ft": [2, 3]}}, {"round": "Matchday 3", "date": "2026-09-05", "time": "17:30", "team1": "Hull City AFC", "team2": "Aston Villa FC", "score": [0, 0]}, {"round": "Matchday 3", "date": "2026-09-06", "time": "14:00", "team1": "Everton FC", "team2": "Manchester United FC", "score": {"ht": [0, 0], "ft": [2, 2]}}, {"round": "Matchday 3", "date": "2026-09-06", "time": "16:30", "team1": "Arsenal FC", "team2": "Chelsea FC", "score": {"ht": [1, 1], "ft": [2, 1]}}, {"round": "Matchday 4", "date": "2026-09-12", "time": "15:00", "team1": "Crystal Palace FC", "team2": "Ipswich Town FC", "score": {"ht": [1, 2], "ft": [2, 3]}}, {"round": "Matchday 4", "date": "2026-09-12", "time": "15:00", "team1": "Liverpool FC", "team2": "Fulham FC", "score": [0, 0]}, {"round": "Matchday 4", "date": "2026-09-12", "time": "15:00", "team1": "Aston Villa FC", "team2": "Nottingham Forest FC", "score": {"ht": [0, 0], "ft": [1, 2]}}, {"round": "Matchday 4", "date": "2026-09-12", "time": "15:00", "team1": "AFC Bournemouth", "team2": "Brentford FC", "score": {"ht": [1, 1], "ft": [2, 2]}}, {"round": "Matchday 4", "date": "2026-09-12", "time": "15:00", "team1": "Chelsea FC", "team2": "Hull City AFC", "score": {"ht": [1, 2], "ft": [2, 2]}}, {"round": "Matchday 4", "date": "2026-09-12", "time": "17:30", "team1": "Tottenham Hotspur FC", "team2": "Everton FC", "score": [0, 0]}, {"round": "Matchday 4", "date": "2026-09-12", "time": "20:00", "team1": "Sunderland AFC", "team2": "Arsenal FC", "score": {"ht": [0, 0], "ft": [0, 2]}}, {"round": "Matchday 4", "date": "2026-09-13", "time": "14:00", "team1": "Coventry City FC", "team2": "Brighton & Hove Albion FC", "score": {"ht": [0, 1], "ft": [0, 5]}}, {"round": "Matchday 4", "date": "2026-09-13", "time": "16:30", "team1": "Manchester United FC", "team2": "Manchester City FC", "score": {"ht": [0, 0], "ft": [0, 1]}}, {"round": "Matchday 4", "date": "2026-09-14", "time": "20:00", "team1": "Leeds United FC", "team2": "Newcastle United FC", "score": {"ht": [3, 0], "ft": [4, 1]}}, {"round": "Matchday 5", "date": "2026-09-18", "time": "20:00", "team1": "Brentford FC", "team2": "Chelsea FC", "score": {"ht": [0, 0], "ft": [3, 0]}}, {"round": "Matchday 5", "date": "2026-09-19", "time": "12:30", "team1": "Tottenham Hotspur FC", "team2": "Aston Villa FC", "score": {"ht": [0, 1], "ft": [2, 3]}}, {"round": "Matchday 5", "date": "2026-09-19", "time": "15:00", "team1": "Everton FC", "team2": "Ipswich Town FC", "score": {"ht": [1, 0], "ft": [1, 0]}}, {"round": "Matchday 5", "date": "2026-09-19", "time": "15:00", "team1": "Brighton & Hove Albion FC", "team2": "Arsenal FC", "score": {"ht": [2, 0], "ft": [3, 0]}}, {"round": "Matchday 5", "date": "2026-09-19", "time": "15:00", "team1": "Newcastle United FC", "team2": "Hull City AFC", "score": {"ht": [2, 0], "ft": [2, 1]}}, {"round": "Matchday 5", "date": "2026-09-19", "time": "17:30", "team1": "Nottingham Forest FC", "team2": "Coventry City FC", "score": {"ht": [0, 0], "ft": [0, 1]}}, {"round": "Matchday 5", "date": "2026-09-20", "time": "14:00", "team1": "AFC Bournemouth", "team2": "Liverpool FC", "score": {"ht": [0, 0], "ft": [0, 1]}}, {"round": "Matchday 5", "date": "2026-09-20", "time": "14:00", "team1": "Leeds United FC", "team2": "Crystal Palace FC", "score": [0, 0]}, {"round": "Matchday 5", "date": "2026-09-20", "time": "14:00", "team1": "Manchester City FC", "team2": "Sunderland AFC", "score": {"ht": [3, 2], "ft": [5, 3]}}, {"round": "Matchday 5", "date": "2026-09-20", "time": "16:30", "team1": "Fulham FC", "team2": "Manchester United FC", "score": {"ht": [0, 0], "ft": [1, 1]}}, {"round": "Matchday 6", "date": "2026-10-10", "time": "12:30", "team1": "Arsenal FC", "team2": "Leeds United FC"}, {"round": "Matchday 6", "date": "2026-10-10", "time": "15:00", "team1": "Sunderland AFC", "team2": "Brighton & Hove Albion FC"}, {"round": "Matchday 6", "date": "2026-10-10", "time": "15:00", "team1": "Chelsea FC", "team2": "AFC Bournemouth"}, {"round": "Matchday 6", "date": "2026-10-10", "time": "15:00", "team1": "Ipswich Town FC", "team2": "Fulham FC"}, {"round": "Matchday 6", "date": "2026-10-10", "time": "15:00", "team1": "Aston Villa FC", "team2": "Brentford FC"}, {"round": "Matchday 6", "date": "2026-10-10", "time": "17:30", "team1": "Manchester United FC", "team2": "Tottenham Hotspur FC"}, {"round": "Matchday 6", "date": "2026-10-11", "time": "14:00", "team1": "Hull City AFC", "team2": "Everton FC"}, {"round": "Matchday 6", "date": "2026-10-11", "time": "14:00", "team1": "Crystal Palace FC", "team2": "Nottingham Forest FC"}, {"round": "Matchday 6", "date": "2026-10-11", "time": "16:30", "team1": "Liverpool FC", "team2": "Manchester City FC"}, {"round": "Matchday 6", "date": "2026-10-12", "time": "20:00", "team1": "Coventry City FC", "team2": "Newcastle United FC"}, {"round": "Matchday 7", "date": "2026-10-17", "time": "12:30", "team1": "Everton FC", "team2": "Chelsea FC"}, {"round": "Matchday 7", "date": "2026-10-17", "time": "15:00", "team1": "Fulham FC", "team2": "Hull City AFC"}, {"round": "Matchday 7", "date": "2026-10-17", "time": "15:00", "team1": "Manchester City FC", "team2": "Ipswich Town FC"}, {"round": "Matchday 7", "date": "2026-10-17", "time": "15:00", "team1": "Brentford FC", "team2": "Liverpool FC"}, {"round": "Matchday 7", "date": "2026-10-17", "time": "17:30", "team1": "Newcastle United FC", "team2": "Aston Villa FC"}, {"round": "Matchday 7", "date": "2026-10-18", "time": "14:00", "team1": "AFC Bournemouth", "team2": "Sunderland AFC"}, {"round": "Matchday 7", "date": "2026-10-18", "time": "14:00", "team1": "Leeds United FC", "team2": "Manchester United FC"}, {"round": "Matchday 7", "date": "2026-10-18", "time": "14:00", "team1": "Brighton & Hove Albion FC", "team2": "Crystal Palace FC"}, {"round": "Matchday 7", "date": "2026-10-18", "time": "16:30", "team1": "Nottingham Forest FC", "team2": "Arsenal FC"}, {"round": "Matchday 7", "date": "2026-10-19", "time": "20:00", "team1": "Tottenham Hotspur FC", "team2": "Coventry City FC"}, {"round": "Matchday 8", "date": "2026-10-23", "time": "20:00", "team1": "Ipswich Town FC", "team2": "Nottingham Forest FC"}, {"round": "Matchday 8", "date": "2026-10-24", "time": "12:30", "team1": "Aston Villa FC", "team2": "Manchester City FC"}, {"round": "Matchday 8", "date": "2026-10-24", "time": "15:00", "team1": "Arsenal FC", "team2": "Everton FC"}, {"round": "Matchday 8", "date": "2026-10-24", "time": "15:00", "team1": "Coventry City FC", "team2": "Fulham FC"}, {"round": "Matchday 8", "date": "2026-10-24", "time": "17:30", "team1": "Chelsea FC", "team2": "Tottenham Hotspur FC"}, {"round": "Matchday 8", "date": "2026-10-25", "time": "14:00", "team1": "Liverpool FC", "team2": "Brighton & Hove Albion FC"}, {"round": "Matchday 8", "date": "2026-10-25", "time": "14:00", "team1": "Crystal Palace FC", "team2": "Newcastle United FC"}, {"round": "Matchday 8", "date": "2026-10-25", "time": "14:00", "team1": "Manchester United FC", "team2": "AFC Bournemouth"}, {"round": "Matchday 8", "date": "2026-10-25", "time": "14:00", "team1": "Hull City AFC", "team2": "Brentford FC"}, {"round": "Matchday 8", "date": "2026-10-25", "time": "16:30", "team1": "Sunderland AFC", "team2": "Leeds United FC"}, {"round": "Matchday 9", "date": "2026-10-31", "time": "12:30", "team1": "Chelsea FC", "team2": "Manchester United FC"}, {"round": "Matchday 9", "date": "2026-10-31", "time": "15:00", "team1": "Manchester City FC", "team2": "Brighton & Hove Albion FC"}, {"round": "Matchday 9", "date": "2026-10-31", "time": "15:00", "team1": "AFC Bournemouth", "team2": "Leeds United FC"}, {"round": "Matchday 9", "date": "2026-10-31", "time": "15:00", "team1": "Coventry City FC", "team2": "Sunderland AFC"}, {"round": "Matchday 9", "date": "2026-10-31", "time": "15:00", "team1": "Hull City AFC", "team2": "Ipswich Town FC"}, {"round": "Matchday 9", "date": "2026-10-31", "time": "15:00", "team1": "Brentford FC", "team2": "Nottingham Forest FC"}, {"round": "Matchday 9", "date": "2026-10-31", "time": "17:30", "team1": "Tottenham Hotspur FC", "team2": "Crystal Palace FC"}, {"round": "Matchday 9", "date": "2026-10-31", "time": "20:00", "team1": "Aston Villa FC", "team2": "Fulham FC"}, {"round": "Matchday 9", "date": "2026-11-01", "time": "16:30", "team1": "Liverpool FC", "team2": "Arsenal FC"}, {"round": "Matchday 9", "date": "2026-11-02", "time": "20:00", "team1": "Newcastle United FC", "team2": "Everton FC"}, {"round": "Matchday 10", "date": "2026-11-07", "time": "15:00", "team1": "Arsenal FC", "team2": "Hull City AFC"}, {"round": "Matchday 10", "date": "2026-11-07", "time": "15:00", "team1": "Nottingham Forest FC", "team2": "Manchester City FC"}, {"round": "Matchday 10", "date": "2026-11-07", "time": "15:00", "team1": "Leeds United FC", "team2": "Tottenham Hotspur FC"}, {"round": "Matchday 10", "date": "2026-11-07", "time": "15:00", "team1": "Fulham FC", "team2": "Newcastle United FC"}, {"round": "Matchday 10", "date": "2026-11-07", "time": "15:00", "team1": "Everton FC", "team2": "Coventry City FC"}, {"round": "Matchday 10", "date": "2026-11-07", "time": "15:00", "team1": "Crystal Palace FC", "team2": "Liverpool FC"}, {"round": "Matchday 10", "date": "2026-11-07", "time": "15:00", "team1": "Sunderland AFC", "team2": "Chelsea FC"}, {"round": "Matchday 10", "date": "2026-11-07", "time": "15:00", "team1": "Ipswich Town FC", "team2": "AFC Bournemouth"}, {"round": "Matchday 10", "date": "2026-11-07", "time": "15:00", "team1": "Brighton & Hove Albion FC", "team2": "Brentford FC"}, {"round": "Matchday 10", "date": "2026-11-07", "time": "15:00", "team1": "Manchester United FC", "team2": "Aston Villa FC"}, {"round": "Matchday 11", "date": "2026-11-21", "time": "15:00", "team1": "Chelsea FC", "team2": "Leeds United FC"}, {"round": "Matchday 11", "date": "2026-11-21", "time": "15:00", "team1": "Manchester City FC", "team2": "Fulham FC"}, {"round": "Matchday 11", "date": "2026-11-21", "time": "15:00", "team1": "Aston Villa FC", "team2": "Sunderland AFC"}, {"round": "Matchday 11", "date": "2026-11-21", "time": "15:00", "team1": "Liverpool FC", "team2": "Manchester United FC"}, {"round": "Matchday 11", "date": "2026-11-21", "time": "15:00", "team1": "Hull City AFC", "team2": "Brighton & Hove Albion FC"}, {"round": "Matchday 11", "date": "2026-11-21", "time": "15:00", "team1": "AFC Bournemouth", "team2": "Nottingham Forest FC"}, {"round": "Matchday 11", "date": "2026-11-21", "time": "15:00", "team1": "Tottenham Hotspur FC", "team2": "Ipswich Town FC"}, {"round": "Matchday 11", "date": "2026-11-21", "time": "15:00", "team1": "Brentford FC", "team2": "Everton FC"}, {"round": "Matchday 11", "date": "2026-11-21", "time": "15:00", "team1": "Coventry City FC", "team2": "Crystal Palace FC"}, {"round": "Matchday 11", "date": "2026-11-21", "time": "15:00", "team1": "Newcastle United FC", "team2": "Arsenal FC"}, {"round": "Matchday 12", "date": "2026-11-28", "time": "15:00", "team1": "Leeds United FC", "team2": "Coventry City FC"}, {"round": "Matchday 12", "date": "2026-11-28", "time": "15:00", "team1": "Ipswich Town FC", "team2": "Aston Villa FC"}, {"round": "Matchday 12", "date": "2026-11-28", "time": "15:00", "team1": "Arsenal FC", "team2": "Manchester City FC"}, {"round": "Matchday 12", "date": "2026-11-28", "time": "15:00", "team1": "Manchester United FC", "team2": "Brentford FC"}, {"round": "Matchday 12", "date": "2026-11-28", "time": "15:00", "team1": "Everton FC", "team2": "Liverpool FC"}, {"round": "Matchday 12", "date": "2026-11-28", "time": "15:00", "team1": "Fulham FC", "team2": "AFC Bournemouth"}, {"round": "Matchday 12", "date": "2026-11-28", "time": "15:00", "team1": "Nottingham Forest FC", "team2": "Chelsea FC"}, {"round": "Matchday 12", "date": "2026-11-28", "time": "15:00", "team1": "Brighton & Hove Albion FC", "team2": "Newcastle United FC"}, {"round": "Matchday 12", "date": "2026-11-28", "time": "15:00", "team1": "Sunderland AFC", "team2": "Tottenham Hotspur FC"}, {"round": "Matchday 12", "date": "2026-11-28", "time": "15:00", "team1": "Crystal Palace FC", "team2": "Hull City AFC"}, {"round": "Matchday 13", "date": "2026-12-02", "time": "20:00", "team1": "Tottenham Hotspur FC", "team2": "Fulham FC"}, {"round": "Matchday 13", "date": "2026-12-02", "time": "20:00", "team1": "Liverpool FC", "team2": "Sunderland AFC"}, {"round": "Matchday 13", "date": "2026-12-02", "time": "20:00", "team1": "Hull City AFC", "team2": "Nottingham Forest FC"}, {"round": "Matchday 13", "date": "2026-12-02", "time": "20:00", "team1": "Chelsea FC", "team2": "Crystal Palace FC"}, {"round": "Matchday 13", "date": "2026-12-02", "time": "20:00", "team1": "Aston Villa FC", "team2": "Everton FC"}, {"round": "Matchday 13", "date": "2026-12-02", "time": "20:00", "team1": "Brentford FC", "team2": "Arsenal FC"}, {"round": "Matchday 13", "date": "2026-12-02", "time": "20:00", "team1": "Coventry City FC", "team2": "Ipswich Town FC"}, {"round": "Matchday 13", "date": "2026-12-02", "time": "20:00", "team1": "Manchester City FC", "team2": "Leeds United FC"}, {"round": "Matchday 13", "date": "2026-12-02", "time": "20:00", "team1": "Newcastle United FC", "team2": "Manchester United FC"}, {"round": "Matchday 13", "date": "2026-12-02", "time": "20:00", "team1": "AFC Bournemouth", "team2": "Brighton & Hove Albion FC"}, {"round": "Matchday 14", "date": "2026-12-05", "time": "15:00", "team1": "Tottenham Hotspur FC", "team2": "Arsenal FC"}, {"round": "Matchday 14", "date": "2026-12-05", "time": "15:00", "team1": "Manchester United FC", "team2": "Coventry City FC"}, {"round": "Matchday 14", "date": "2026-12-05", "time": "15:00", "team1": "Leeds United FC", "team2": "Ipswich Town FC"}, {"round": "Matchday 14", "date": "2026-12-05", "time": "15:00", "team1": "Newcastle United FC", "team2": "Sunderland AFC"}, {"round": "Matchday 14", "date": "2026-12-05", "time": "15:00", "team1": "Chelsea FC", "team2": "Liverpool FC"}, {"round": "Matchday 14", "date": "2026-12-05", "time": "15:00", "team1": "Brentford FC", "team2": "Manchester City FC"}, {"round": "Matchday 14", "date": "2026-12-05", "time": "15:00", "team1": "AFC Bournemouth", "team2": "Hull City AFC"}, {"round": "Matchday 14", "date": "2026-12-05", "time": "15:00", "team1": "Aston Villa FC", "team2": "Crystal Palace FC"}, {"round": "Matchday 14", "date": "2026-12-05", "time": "15:00", "team1": "Nottingham Forest FC", "team2": "Brighton & Hove Albion FC"}, {"round": "Matchday 14", "date": "2026-12-05", "time": "15:00", "team1": "Everton FC", "team2": "Fulham FC"}, {"round": "Matchday 15", "date": "2026-12-12", "time": "15:00", "team1": "Sunderland AFC", "team2": "Nottingham Forest FC"}, {"round": "Matchday 15", "date": "2026-12-12", "time": "15:00", "team1": "Crystal Palace FC", "team2": "Manchester United FC"}, {"round": "Matchday 15", "date": "2026-12-12", "time": "15:00", "team1": "Hull City AFC", "team2": "Tottenham Hotspur FC"}, {"round": "Matchday 15", "date": "2026-12-12", "time": "15:00", "team1": "Brighton & Hove Albion FC", "team2": "Everton FC"}, {"round": "Matchday 15", "date": "2026-12-12", "time": "15:00", "team1": "Ipswich Town FC", "team2": "Newcastle United FC"}, {"round": "Matchday 15", "date": "2026-12-12", "time": "15:00", "team1": "Coventry City FC", "team2": "Aston Villa FC"}, {"round": "Matchday 15", "date": "2026-12-12", "time": "15:00", "team1": "Arsenal FC", "team2": "AFC Bournemouth"}, {"round": "Matchday 15", "date": "2026-12-12", "time": "15:00", "team1": "Manchester City FC", "team2": "Chelsea FC"}, {"round": "Matchday 15", "date": "2026-12-12", "time": "15:00", "team1": "Liverpool FC", "team2": "Leeds United FC"}, {"round": "Matchday 15", "date": "2026-12-12", "time": "15:00", "team1": "Fulham FC", "team2": "Brentford FC"}, {"round": "Matchday 16", "date": "2026-12-19", "time": "15:00", "team1": "Leeds United FC", "team2": "Fulham FC"}, {"round": "Matchday 16", "date": "2026-12-19", "time": "15:00", "team1": "Brighton & Hove Albion FC", "team2": "Ipswich Town FC"}, {"round": "Matchday 16", "date": "2026-12-19", "time": "15:00", "team1": "Nottingham Forest FC", "team2": "Everton FC"}, {"round": "Matchday 16", "date": "2026-12-19", "time": "15:00", "team1": "Brentford FC", "team2": "Newcastle United FC"}, {"round": "Matchday 16", "date": "2026-12-19", "time": "15:00", "team1": "Manchester City FC", "team2": "Hull City AFC"}, {"round": "Matchday 16", "date": "2026-12-19", "time": "15:00", "team1": "Sunderland AFC", "team2": "Crystal Palace FC"}, {"round": "Matchday 16", "date": "2026-12-19", "time": "15:00", "team1": "AFC Bournemouth", "team2": "Coventry City FC"}, {"round": "Matchday 16", "date": "2026-12-19", "time": "15:00", "team1": "Arsenal FC", "team2": "Manchester United FC"}, {"round": "Matchday 16", "date": "2026-12-19", "time": "15:00", "team1": "Liverpool FC", "team2": "Tottenham Hotspur FC"}, {"round": "Matchday 16", "date": "2026-12-19", "time": "15:00", "team1": "Chelsea FC", "team2": "Aston Villa FC"}, {"round": "Matchday 17", "date": "2026-12-26", "time": "12:30", "team1": "Aston Villa FC", "team2": "Leeds United FC"}, {"round": "Matchday 17", "date": "2026-12-26", "time": "15:00", "team1": "Everton FC", "team2": "Sunderland AFC"}, {"round": "Matchday 17", "date": "2026-12-26", "time": "15:00", "team1": "Fulham FC", "team2": "Brighton & Hove Albion FC"}, {"round": "Matchday 17", "date": "2026-12-26", "time": "15:00", "team1": "Tottenham Hotspur FC", "team2": "AFC Bournemouth"}, {"round": "Matchday 17", "date": "2026-12-26", "time": "15:00", "team1": "Ipswich Town FC", "team2": "Brentford FC"}, {"round": "Matchday 17", "date": "2026-12-26", "time": "17:30", "team1": "Hull City AFC", "team2": "Liverpool FC"}, {"round": "Matchday 17", "date": "2026-12-26", "time": "20:00", "team1": "Newcastle United FC", "team2": "Manchester City FC"}, {"round": "Matchday 17", "date": "2026-12-27", "time": "14:00", "team1": "Coventry City FC", "team2": "Chelsea FC"}, {"round": "Matchday 17", "date": "2026-12-27", "time": "16:30", "team1": "Manchester United FC", "team2": "Nottingham Forest FC"}, {"round": "Matchday 17", "date": "2026-12-27", "time": "19:00", "team1": "Crystal Palace FC", "team2": "Arsenal FC"}, {"round": "Matchday 18", "date": "2026-12-29", "time": "19:30", "team1": "Hull City AFC", "team2": "Leeds United FC"}, {"round": "Matchday 18", "date": "2026-12-29", "time": "19:30", "team1": "Tottenham Hotspur FC", "team2": "Brighton & Hove Albion FC"}, {"round": "Matchday 18", "date": "2026-12-29", "time": "20:15", "team1": "Everton FC", "team2": "Manchester City FC"}, {"round": "Matchday 18", "date": "2026-12-30", "time": "19:30", "team1": "Fulham FC", "team2": "Arsenal FC"}, {"round": "Matchday 18", "date": "2026-12-30", "time": "19:30", "team1": "Coventry City FC", "team2": "Brentford FC"}, {"round": "Matchday 18", "date": "2026-12-30", "time": "19:30", "team1": "Newcastle United FC", "team2": "Nottingham Forest FC"}, {"round": "Matchday 18", "date": "2026-12-30", "time": "19:30", "team1": "Manchester United FC", "team2": "Sunderland AFC"}, {"round": "Matchday 18", "date": "2026-12-30", "time": "19:30", "team1": "Crystal Palace FC", "team2": "AFC Bournemouth"}, {"round": "Matchday 18", "date": "2026-12-30", "time": "20:15", "team1": "Aston Villa FC", "team2": "Liverpool FC"}, {"round": "Matchday 18", "date": "2026-12-30", "time": "20:15", "team1": "Ipswich Town FC", "team2": "Chelsea FC"}, {"round": "Matchday 19", "date": "2027-01-01", "time": "20:00", "team1": "Leeds United FC", "team2": "Everton FC"}, {"round": "Matchday 19", "date": "2027-01-02", "time": "12:30", "team1": "Brighton & Hove Albion FC", "team2": "Manchester United FC"}, {"round": "Matchday 19", "date": "2027-01-02", "time": "15:00", "team1": "Brentford FC", "team2": "Crystal Palace FC"}, {"round": "Matchday 19", "date": "2027-01-02", "time": "15:00", "team1": "Arsenal FC", "team2": "Ipswich Town FC"}, {"round": "Matchday 19", "date": "2027-01-02", "time": "15:00", "team1": "Sunderland AFC", "team2": "Hull City AFC"}, {"round": "Matchday 19", "date": "2027-01-02", "time": "15:00", "team1": "Liverpool FC", "team2": "Coventry City FC"}, {"round": "Matchday 19", "date": "2027-01-02", "time": "15:00", "team1": "Nottingham Forest FC", "team2": "Fulham FC"}, {"round": "Matchday 19", "date": "2027-01-02", "time": "17:30", "team1": "AFC Bournemouth", "team2": "Aston Villa FC"}, {"round": "Matchday 19", "date": "2027-01-03", "time": "14:00", "team1": "Chelsea FC", "team2": "Newcastle United FC"}, {"round": "Matchday 19", "date": "2027-01-03", "time": "16:30", "team1": "Manchester City FC", "team2": "Tottenham Hotspur FC"}, {"round": "Matchday 20", "date": "2027-01-05", "time": "19:30", "team1": "Arsenal FC", "team2": "Brentford FC"}, {"round": "Matchday 20", "date": "2027-01-05", "time": "19:30", "team1": "Brighton & Hove Albion FC", "team2": "AFC Bournemouth"}, {"round": "Matchday 20", "date": "2027-01-05", "time": "19:30", "team1": "Nottingham Forest FC", "team2": "Hull City AFC"}, {"round": "Matchday 20", "date": "2027-01-05", "time": "19:30", "team1": "Everton FC", "team2": "Aston Villa FC"}, {"round": "Matchday 20", "date": "2027-01-05", "time": "20:15", "team1": "Sunderland AFC", "team2": "Liverpool FC"}, {"round": "Matchday 20", "date": "2027-01-06", "time": "19:30", "team1": "Fulham FC", "team2": "Tottenham Hotspur FC"}, {"round": "Matchday 20", "date": "2027-01-06", "time": "19:30", "team1": "Crystal Palace FC", "team2": "Chelsea FC"}, {"round": "Matchday 20", "date": "2027-01-06", "time": "19:30", "team1": "Ipswich Town FC", "team2": "Coventry City FC"}, {"round": "Matchday 20", "date": "2027-01-06", "time": "20:15", "team1": "Leeds United FC", "team2": "Manchester City FC"}, {"round": "Matchday 20", "date": "2027-01-07", "time": "20:00", "team1": "Manchester United FC", "team2": "Newcastle United FC"}, {"round": "Matchday 21", "date": "2027-01-16", "time": "15:00", "team1": "AFC Bournemouth", "team2": "Ipswich Town FC"}, {"round": "Matchday 21", "date": "2027-01-16", "time": "15:00", "team1": "Manchester City FC", "team2": "Nottingham Forest FC"}, {"round": "Matchday 21", "date": "2027-01-16", "time": "15:00", "team1": "Chelsea FC", "team2": "Sunderland AFC"}, {"round": "Matchday 21", "date": "2027-01-16", "time": "15:00", "team1": "Brentford FC", "team2": "Brighton & Hove Albion FC"}, {"round": "Matchday 21", "date": "2027-01-16", "time": "15:00", "team1": "Aston Villa FC", "team2": "Manchester United FC"}, {"round": "Matchday 21", "date": "2027-01-16", "time": "15:00", "team1": "Tottenham Hotspur FC", "team2": "Leeds United FC"}, {"round": "Matchday 21", "date": "2027-01-16", "time": "15:00", "team1": "Coventry City FC", "team2": "Everton FC"}, {"round": "Matchday 21", "date": "2027-01-16", "time": "15:00", "team1": "Liverpool FC", "team2": "Crystal Palace FC"}, {"round": "Matchday 21", "date": "2027-01-16", "time": "15:00", "team1": "Hull City AFC", "team2": "Arsenal FC"}, {"round": "Matchday 21", "date": "2027-01-16", "time": "15:00", "team1": "Newcastle United FC", "team2": "Fulham FC"}, {"round": "Matchday 22", "date": "2027-01-23", "time": "15:00", "team1": "Ipswich Town FC", "team2": "Hull City AFC"}, {"round": "Matchday 22", "date": "2027-01-23", "time": "15:00", "team1": "Everton FC", "team2": "Brentford FC"}, {"round": "Matchday 22", "date": "2027-01-23", "time": "15:00", "team1": "Sunderland AFC", "team2": "Coventry City FC"}, {"round": "Matchday 22", "date": "2027-01-23", "time": "15:00", "team1": "Nottingham Forest FC", "team2": "AFC Bournemouth"}, {"round": "Matchday 22", "date": "2027-01-23", "time": "15:00", "team1": "Arsenal FC", "team2": "Newcastle United FC"}, {"round": "Matchday 22", "date": "2027-01-23", "time": "15:00", "team1": "Leeds United FC", "team2": "Chelsea FC"}, {"round": "Matchday 22", "date": "2027-01-23", "time": "15:00", "team1": "Fulham FC", "team2": "Aston Villa FC"}, {"round": "Matchday 22", "date": "2027-01-23", "time": "15:00", "team1": "Manchester United FC", "team2": "Liverpool FC"}, {"round": "Matchday 22", "date": "2027-01-23", "time": "15:00", "team1": "Brighton & Hove Albion FC", "team2": "Manchester City FC"}, {"round": "Matchday 22", "date": "2027-01-23", "time": "15:00", "team1": "Crystal Palace FC", "team2": "Tottenham Hotspur FC"}, {"round": "Matchday 23", "date": "2027-01-30", "time": "15:00", "team1": "Tottenham Hotspur FC", "team2": "Sunderland AFC"}, {"round": "Matchday 23", "date": "2027-01-30", "time": "15:00", "team1": "Brentford FC", "team2": "Manchester United FC"}, {"round": "Matchday 23", "date": "2027-01-30", "time": "15:00", "team1": "Newcastle United FC", "team2": "Brighton & Hove Albion FC"}, {"round": "Matchday 23", "date": "2027-01-30", "time": "15:00", "team1": "Hull City AFC", "team2": "Crystal Palace FC"}, {"round": "Matchday 23", "date": "2027-01-30", "time": "15:00", "team1": "Coventry City FC", "team2": "Leeds United FC"}, {"round": "Matchday 23", "date": "2027-01-30", "time": "15:00", "team1": "AFC Bournemouth", "team2": "Fulham FC"}, {"round": "Matchday 23", "date": "2027-01-30", "time": "15:00", "team1": "Chelsea FC", "team2": "Nottingham Forest FC"}, {"round": "Matchday 23", "date": "2027-01-30", "time": "15:00", "team1": "Liverpool FC", "team2": "Everton FC"}, {"round": "Matchday 23", "date": "2027-01-30", "time": "15:00", "team1": "Manchester City FC", "team2": "Arsenal FC"}, {"round": "Matchday 23", "date": "2027-01-30", "time": "15:00", "team1": "Aston Villa FC", "team2": "Ipswich Town FC"}, {"round": "Matchday 24", "date": "2027-02-06", "time": "15:00", "team1": "Arsenal FC", "team2": "Liverpool FC"}, {"round": "Matchday 24", "date": "2027-02-06", "time": "15:00", "team1": "Brighton & Hove Albion FC", "team2": "Hull City AFC"}, {"round": "Matchday 24", "date": "2027-02-06", "time": "15:00", "team1": "Sunderland AFC", "team2": "Aston Villa FC"}, {"round": "Matchday 24", "date": "2027-02-06", "time": "15:00", "team1": "Crystal Palace FC", "team2": "Coventry City FC"}, {"round": "Matchday 24", "date": "2027-02-06", "time": "15:00", "team1": "Ipswich Town FC", "team2": "Tottenham Hotspur FC"}, {"round": "Matchday 24", "date": "2027-02-06", "time": "15:00", "team1": "Everton FC", "team2": "Newcastle United FC"}, {"round": "Matchday 24", "date": "2027-02-06", "time": "15:00", "team1": "Fulham FC", "team2": "Manchester City FC"}, {"round": "Matchday 24", "date": "2027-02-06", "time": "15:00", "team1": "Leeds United FC", "team2": "AFC Bournemouth"}, {"round": "Matchday 24", "date": "2027-02-06", "time": "15:00", "team1": "Manchester United FC", "team2": "Chelsea FC"}, {"round": "Matchday 24", "date": "2027-02-06", "time": "15:00", "team1": "Nottingham Forest FC", "team2": "Brentford FC"}, {"round": "Matchday 25", "date": "2027-02-10", "time": "20:00", "team1": "Everton FC", "team2": "Leeds United FC"}, {"round": "Matchday 25", "date": "2027-02-10", "time": "20:00", "team1": "Coventry City FC", "team2": "Liverpool FC"}, {"round": "Matchday 25", "date": "2027-02-10", "time": "20:00", "team1": "Hull City AFC", "team2": "Sunderland AFC"}, {"round": "Matchday 25", "date": "2027-02-10", "time": "20:00", "team1": "Aston Villa FC", "team2": "AFC Bournemouth"}, {"round": "Matchday 25", "date": "2027-02-10", "time": "20:00", "team1": "Crystal Palace FC", "team2": "Brentford FC"}, {"round": "Matchday 25", "date": "2027-02-10", "time": "20:00", "team1": "Newcastle United FC", "team2": "Chelsea FC"}, {"round": "Matchday 25", "date": "2027-02-10", "time": "20:00", "team1": "Fulham FC", "team2": "Nottingham Forest FC"}, {"round": "Matchday 25", "date": "2027-02-10", "time": "20:00", "team1": "Tottenham Hotspur FC", "team2": "Manchester City FC"}, {"round": "Matchday 25", "date": "2027-02-10", "time": "20:00", "team1": "Manchester United FC", "team2": "Brighton & Hove Albion FC"}, {"round": "Matchday 25", "date": "2027-02-10", "time": "20:00", "team1": "Ipswich Town FC", "team2": "Arsenal FC"}, {"round": "Matchday 26", "date": "2027-02-20", "time": "15:00", "team1": "Manchester City FC", "team2": "Newcastle United FC"}, {"round": "Matchday 26", "date": "2027-02-20", "time": "15:00", "team1": "AFC Bournemouth", "team2": "Crystal Palace FC"}, {"round": "Matchday 26", "date": "2027-02-20", "time": "15:00", "team1": "Brentford FC", "team2": "Coventry City FC"}, {"round": "Matchday 26", "date": "2027-02-20", "time": "15:00", "team1": "Chelsea FC", "team2": "Ipswich Town FC"}, {"round": "Matchday 26", "date": "2027-02-20", "time": "15:00", "team1": "Liverpool FC", "team2": "Hull City AFC"}, {"round": "Matchday 26", "date": "2027-02-20", "time": "15:00", "team1": "Arsenal FC", "team2": "Fulham FC"}, {"round": "Matchday 26", "date": "2027-02-20", "time": "15:00", "team1": "Nottingham Forest FC", "team2": "Manchester United FC"}, {"round": "Matchday 26", "date": "2027-02-20", "time": "15:00", "team1": "Brighton & Hove Albion FC", "team2": "Tottenham Hotspur FC"}, {"round": "Matchday 26", "date": "2027-02-20", "time": "15:00", "team1": "Sunderland AFC", "team2": "Everton FC"}, {"round": "Matchday 26", "date": "2027-02-20", "time": "15:00", "team1": "Leeds United FC", "team2": "Aston Villa FC"}, {"round": "Matchday 27", "date": "2027-02-27", "time": "15:00", "team1": "Crystal Palace FC", "team2": "Sunderland AFC"}, {"round": "Matchday 27", "date": "2027-02-27", "time": "15:00", "team1": "Manchester United FC", "team2": "Arsenal FC"}, {"round": "Matchday 27", "date": "2027-02-27", "time": "15:00", "team1": "Ipswich Town FC", "team2": "Brighton & Hove Albion FC"}, {"round": "Matchday 27", "date": "2027-02-27", "time": "15:00", "team1": "Coventry City FC", "team2": "AFC Bournemouth"}, {"round": "Matchday 27", "date": "2027-02-27", "time": "15:00", "team1": "Everton FC", "team2": "Nottingham Forest FC"}, {"round": "Matchday 27", "date": "2027-02-27", "time": "15:00", "team1": "Fulham FC", "team2": "Leeds United FC"}, {"round": "Matchday 27", "date": "2027-02-27", "time": "15:00", "team1": "Aston Villa FC", "team2": "Chelsea FC"}, {"round": "Matchday 27", "date": "2027-02-27", "time": "15:00", "team1": "Tottenham Hotspur FC", "team2": "Liverpool FC"}, {"round": "Matchday 27", "date": "2027-02-27", "time": "15:00", "team1": "Newcastle United FC", "team2": "Brentford FC"}, {"round": "Matchday 27", "date": "2027-02-27", "time": "15:00", "team1": "Hull City AFC", "team2": "Manchester City FC"}, {"round": "Matchday 28", "date": "2027-03-03", "time": "20:00", "team1": "Nottingham Forest FC", "team2": "Newcastle United FC"}, {"round": "Matchday 28", "date": "2027-03-03", "time": "20:00", "team1": "AFC Bournemouth", "team2": "Tottenham Hotspur FC"}, {"round": "Matchday 28", "date": "2027-03-03", "time": "20:00", "team1": "Manchester City FC", "team2": "Everton FC"}, {"round": "Matchday 28", "date": "2027-03-03", "time": "20:00", "team1": "Arsenal FC", "team2": "Crystal Palace FC"}, {"round": "Matchday 28", "date": "2027-03-03", "time": "20:00", "team1": "Leeds United FC", "team2": "Hull City AFC"}, {"round": "Matchday 28", "date": "2027-03-03", "time": "20:00", "team1": "Sunderland AFC", "team2": "Manchester United FC"}, {"round": "Matchday 28", "date": "2027-03-03", "time": "20:00", "team1": "Liverpool FC", "team2": "Aston Villa FC"}, {"round": "Matchday 28", "date": "2027-03-03", "time": "20:00", "team1": "Brighton & Hove Albion FC", "team2": "Fulham FC"}, {"round": "Matchday 28", "date": "2027-03-03", "time": "20:00", "team1": "Brentford FC", "team2": "Ipswich Town FC"}, {"round": "Matchday 28", "date": "2027-03-03", "time": "20:00", "team1": "Chelsea FC", "team2": "Coventry City FC"}, {"round": "Matchday 29", "date": "2027-03-13", "time": "15:00", "team1": "Leeds United FC", "team2": "Brighton & Hove Albion FC"}, {"round": "Matchday 29", "date": "2027-03-13", "time": "15:00", "team1": "Tottenham Hotspur FC", "team2": "Nottingham Forest FC"}, {"round": "Matchday 29", "date": "2027-03-13", "time": "15:00", "team1": "Crystal Palace FC", "team2": "Fulham FC"}, {"round": "Matchday 29", "date": "2027-03-13", "time": "15:00", "team1": "Liverpool FC", "team2": "Ipswich Town FC"}, {"round": "Matchday 29", "date": "2027-03-13", "time": "15:00", "team1": "Coventry City FC", "team2": "Manchester City FC"}, {"round": "Matchday 29", "date": "2027-03-13", "time": "15:00", "team1": "AFC Bournemouth", "team2": "Newcastle United FC"}, {"round": "Matchday 29", "date": "2027-03-13", "time": "15:00", "team1": "Chelsea FC", "team2": "Arsenal FC"}, {"round": "Matchday 29", "date": "2027-03-13", "time": "15:00", "team1": "Aston Villa FC", "team2": "Hull City AFC"}, {"round": "Matchday 29", "date": "2027-03-13", "time": "15:00", "team1": "Manchester United FC", "team2": "Everton FC"}, {"round": "Matchday 29", "date": "2027-03-13", "time": "15:00", "team1": "Sunderland AFC", "team2": "Brentford FC"}, {"round": "Matchday 30", "date": "2027-03-20", "time": "15:00", "team1": "Brentford FC", "team2": "AFC Bournemouth"}, {"round": "Matchday 30", "date": "2027-03-20", "time": "15:00", "team1": "Brighton & Hove Albion FC", "team2": "Coventry City FC"}, {"round": "Matchday 30", "date": "2027-03-20", "time": "15:00", "team1": "Manchester City FC", "team2": "Manchester United FC"}, {"round": "Matchday 30", "date": "2027-03-20", "time": "15:00", "team1": "Ipswich Town FC", "team2": "Crystal Palace FC"}, {"round": "Matchday 30", "date": "2027-03-20", "time": "15:00", "team1": "Arsenal FC", "team2": "Sunderland AFC"}, {"round": "Matchday 30", "date": "2027-03-20", "time": "15:00", "team1": "Fulham FC", "team2": "Liverpool FC"}, {"round": "Matchday 30", "date": "2027-03-20", "time": "15:00", "team1": "Hull City AFC", "team2": "Chelsea FC"}, {"round": "Matchday 30", "date": "2027-03-20", "time": "15:00", "team1": "Nottingham Forest FC", "team2": "Aston Villa FC"}, {"round": "Matchday 30", "date": "2027-03-20", "time": "15:00", "team1": "Everton FC", "team2": "Tottenham Hotspur FC"}, {"round": "Matchday 30", "date": "2027-03-20", "time": "15:00", "team1": "Newcastle United FC", "team2": "Leeds United FC"}, {"round": "Matchday 31", "date": "2027-04-10", "time": "15:00", "team1": "Sunderland AFC", "team2": "Ipswich Town FC"}, {"round": "Matchday 31", "date": "2027-04-10", "time": "15:00", "team1": "Leeds United FC", "team2": "Nottingham Forest FC"}, {"round": "Matchday 31", "date": "2027-04-10", "time": "15:00", "team1": "Manchester United FC", "team2": "Hull City AFC"}, {"round": "Matchday 31", "date": "2027-04-10", "time": "15:00", "team1": "Chelsea FC", "team2": "Fulham FC"}, {"round": "Matchday 31", "date": "2027-04-10", "time": "15:00", "team1": "Liverpool FC", "team2": "Newcastle United FC"}, {"round": "Matchday 31", "date": "2027-04-10", "time": "15:00", "team1": "Coventry City FC", "team2": "Arsenal FC"}, {"round": "Matchday 31", "date": "2027-04-10", "time": "15:00", "team1": "AFC Bournemouth", "team2": "Manchester City FC"}, {"round": "Matchday 31", "date": "2027-04-10", "time": "15:00", "team1": "Crystal Palace FC", "team2": "Everton FC"}, {"round": "Matchday 31", "date": "2027-04-10", "time": "15:00", "team1": "Tottenham Hotspur FC", "team2": "Brentford FC"}, {"round": "Matchday 31", "date": "2027-04-10", "time": "15:00", "team1": "Aston Villa FC", "team2": "Brighton & Hove Albion FC"}, {"round": "Matchday 32", "date": "2027-04-17", "time": "15:00", "team1": "Brighton & Hove Albion FC", "team2": "Chelsea FC"}, {"round": "Matchday 32", "date": "2027-04-17", "time": "15:00", "team1": "Fulham FC", "team2": "Sunderland AFC"}, {"round": "Matchday 32", "date": "2027-04-17", "time": "15:00", "team1": "Brentford FC", "team2": "Leeds United FC"}, {"round": "Matchday 32", "date": "2027-04-17", "time": "15:00", "team1": "Nottingham Forest FC", "team2": "Liverpool FC"}, {"round": "Matchday 32", "date": "2027-04-17", "time": "15:00", "team1": "Hull City AFC", "team2": "Coventry City FC"}, {"round": "Matchday 32", "date": "2027-04-17", "time": "15:00", "team1": "Arsenal FC", "team2": "Aston Villa FC"}, {"round": "Matchday 32", "date": "2027-04-17", "time": "15:00", "team1": "Ipswich Town FC", "team2": "Manchester United FC"}, {"round": "Matchday 32", "date": "2027-04-17", "time": "15:00", "team1": "Manchester City FC", "team2": "Crystal Palace FC"}, {"round": "Matchday 32", "date": "2027-04-17", "time": "15:00", "team1": "Newcastle United FC", "team2": "Tottenham Hotspur FC"}, {"round": "Matchday 32", "date": "2027-04-17", "time": "15:00", "team1": "Everton FC", "team2": "AFC Bournemouth"}, {"round": "Matchday 33", "date": "2027-04-24", "time": "15:00", "team1": "Chelsea FC", "team2": "Manchester City FC"}, {"round": "Matchday 33", "date": "2027-04-24", "time": "15:00", "team1": "AFC Bournemouth", "team2": "Arsenal FC"}, {"round": "Matchday 33", "date": "2027-04-24", "time": "15:00", "team1": "Tottenham Hotspur FC", "team2": "Hull City AFC"}, {"round": "Matchday 33", "date": "2027-04-24", "time": "15:00", "team1": "Manchester United FC", "team2": "Crystal Palace FC"}, {"round": "Matchday 33", "date": "2027-04-24", "time": "15:00", "team1": "Everton FC", "team2": "Brighton & Hove Albion FC"}, {"round": "Matchday 33", "date": "2027-04-24", "time": "15:00", "team1": "Nottingham Forest FC", "team2": "Sunderland AFC"}, {"round": "Matchday 33", "date": "2027-04-24", "time": "15:00", "team1": "Newcastle United FC", "team2": "Ipswich Town FC"}, {"round": "Matchday 33", "date": "2027-04-24", "time": "15:00", "team1": "Aston Villa FC", "team2": "Coventry City FC"}, {"round": "Matchday 33", "date": "2027-04-24", "time": "15:00", "team1": "Brentford FC", "team2": "Fulham FC"}, {"round": "Matchday 33", "date": "2027-04-24", "time": "15:00", "team1": "Leeds United FC", "team2": "Liverpool FC"}, {"round": "Matchday 34", "date": "2027-05-01", "time": "15:00", "team1": "Sunderland AFC", "team2": "Newcastle United FC"}, {"round": "Matchday 34", "date": "2027-05-01", "time": "15:00", "team1": "Brighton & Hove Albion FC", "team2": "Nottingham Forest FC"}, {"round": "Matchday 34", "date": "2027-05-01", "time": "15:00", "team1": "Coventry City FC", "team2": "Manchester United FC"}, {"round": "Matchday 34", "date": "2027-05-01", "time": "15:00", "team1": "Hull City AFC", "team2": "AFC Bournemouth"}, {"round": "Matchday 34", "date": "2027-05-01", "time": "15:00", "team1": "Manchester City FC", "team2": "Brentford FC"}, {"round": "Matchday 34", "date": "2027-05-01", "time": "15:00", "team1": "Fulham FC", "team2": "Everton FC"}, {"round": "Matchday 34", "date": "2027-05-01", "time": "15:00", "team1": "Liverpool FC", "team2": "Chelsea FC"}, {"round": "Matchday 34", "date": "2027-05-01", "time": "15:00", "team1": "Arsenal FC", "team2": "Tottenham Hotspur FC"}, {"round": "Matchday 34", "date": "2027-05-01", "time": "15:00", "team1": "Crystal Palace FC", "team2": "Aston Villa FC"}, {"round": "Matchday 34", "date": "2027-05-01", "time": "15:00", "team1": "Ipswich Town FC", "team2": "Leeds United FC"}, {"round": "Matchday 35", "date": "2027-05-08", "time": "15:00", "team1": "Manchester City FC", "team2": "Liverpool FC"}, {"round": "Matchday 35", "date": "2027-05-08", "time": "15:00", "team1": "Leeds United FC", "team2": "Arsenal FC"}, {"round": "Matchday 35", "date": "2027-05-08", "time": "15:00", "team1": "Fulham FC", "team2": "Ipswich Town FC"}, {"round": "Matchday 35", "date": "2027-05-08", "time": "15:00", "team1": "Nottingham Forest FC", "team2": "Crystal Palace FC"}, {"round": "Matchday 35", "date": "2027-05-08", "time": "15:00", "team1": "Brentford FC", "team2": "Aston Villa FC"}, {"round": "Matchday 35", "date": "2027-05-08", "time": "15:00", "team1": "Newcastle United FC", "team2": "Coventry City FC"}, {"round": "Matchday 35", "date": "2027-05-08", "time": "15:00", "team1": "Brighton & Hove Albion FC", "team2": "Sunderland AFC"}, {"round": "Matchday 35", "date": "2027-05-08", "time": "15:00", "team1": "Tottenham Hotspur FC", "team2": "Chelsea FC"}, {"round": "Matchday 35", "date": "2027-05-08", "time": "15:00", "team1": "Everton FC", "team2": "Hull City AFC"}, {"round": "Matchday 35", "date": "2027-05-08", "time": "15:00", "team1": "AFC Bournemouth", "team2": "Manchester United FC"}, {"round": "Matchday 36", "date": "2027-05-15", "time": "15:00", "team1": "Hull City AFC", "team2": "Fulham FC"}, {"round": "Matchday 36", "date": "2027-05-15", "time": "15:00", "team1": "Manchester United FC", "team2": "Leeds United FC"}, {"round": "Matchday 36", "date": "2027-05-15", "time": "15:00", "team1": "Crystal Palace FC", "team2": "Brighton & Hove Albion FC"}, {"round": "Matchday 36", "date": "2027-05-15", "time": "15:00", "team1": "Aston Villa FC", "team2": "Newcastle United FC"}, {"round": "Matchday 36", "date": "2027-05-15", "time": "15:00", "team1": "Chelsea FC", "team2": "Everton FC"}, {"round": "Matchday 36", "date": "2027-05-15", "time": "15:00", "team1": "Coventry City FC", "team2": "Tottenham Hotspur FC"}, {"round": "Matchday 36", "date": "2027-05-15", "time": "15:00", "team1": "Sunderland AFC", "team2": "AFC Bournemouth"}, {"round": "Matchday 36", "date": "2027-05-15", "time": "15:00", "team1": "Liverpool FC", "team2": "Brentford FC"}, {"round": "Matchday 36", "date": "2027-05-15", "time": "15:00", "team1": "Ipswich Town FC", "team2": "Manchester City FC"}, {"round": "Matchday 36", "date": "2027-05-15", "time": "15:00", "team1": "Arsenal FC", "team2": "Nottingham Forest FC"}, {"round": "Matchday 37", "date": "2027-05-23", "time": "15:00", "team1": "Brentford FC", "team2": "Hull City AFC"}, {"round": "Matchday 37", "date": "2027-05-23", "time": "15:00", "team1": "Newcastle United FC", "team2": "Crystal Palace FC"}, {"round": "Matchday 37", "date": "2027-05-23", "time": "15:00", "team1": "Tottenham Hotspur FC", "team2": "Manchester United FC"}, {"round": "Matchday 37", "date": "2027-05-23", "time": "15:00", "team1": "Leeds United FC", "team2": "Sunderland AFC"}, {"round": "Matchday 37", "date": "2027-05-23", "time": "15:00", "team1": "Brighton & Hove Albion FC", "team2": "Liverpool FC"}, {"round": "Matchday 37", "date": "2027-05-23", "time": "15:00", "team1": "Nottingham Forest FC", "team2": "Ipswich Town FC"}, {"round": "Matchday 37", "date": "2027-05-23", "time": "15:00", "team1": "AFC Bournemouth", "team2": "Chelsea FC"}, {"round": "Matchday 37", "date": "2027-05-23", "time": "15:00", "team1": "Fulham FC", "team2": "Coventry City FC"}, {"round": "Matchday 37", "date": "2027-05-23", "time": "15:00", "team1": "Everton FC", "team2": "Arsenal FC"}, {"round": "Matchday 37", "date": "2027-05-23", "time": "15:00", "team1": "Manchester City FC", "team2": "Aston Villa FC"}, {"round": "Matchday 38", "date": "2027-05-30", "time": "16:00", "team1": "Ipswich Town FC", "team2": "Everton FC"}, {"round": "Matchday 38", "date": "2027-05-30", "time": "16:00", "team1": "Arsenal FC", "team2": "Brighton & Hove Albion FC"}, {"round": "Matchday 38", "date": "2027-05-30", "time": "16:00", "team1": "Liverpool FC", "team2": "AFC Bournemouth"}, {"round": "Matchday 38", "date": "2027-05-30", "time": "16:00", "team1": "Coventry City FC", "team2": "Nottingham Forest FC"}, {"round": "Matchday 38", "date": "2027-05-30", "time": "16:00", "team1": "Aston Villa FC", "team2": "Tottenham Hotspur FC"}, {"round": "Matchday 38", "date": "2027-05-30", "time": "16:00", "team1": "Hull City AFC", "team2": "Newcastle United FC"}, {"round": "Matchday 38", "date": "2027-05-30", "time": "16:00", "team1": "Manchester United FC", "team2": "Fulham FC"}, {"round": "Matchday 38", "date": "2027-05-30", "time": "16:00", "team1": "Sunderland AFC", "team2": "Manchester City FC"}, {"round": "Matchday 38", "date": "2027-05-30", "time": "16:00", "team1": "Chelsea FC", "team2": "Brentford FC"}, {"round": "Matchday 38", "date": "2027-05-30", "time": "16:00", "team1": "Crystal Palace FC", "team2": "Leeds United FC"}]};
+    const INITIAL_FIXTURES = normalizeMatchesJsonPayload(EN_1_MATCHES_JSON);
+
+    const INITIAL_PLAYERS = [
+      { id: "p1", name: "ديفيد رايا", club: "ARS", pos: "GK", price: 5.5, gwPts: 0, totalPts: 0 },
+      { id: "p2", name: "ويليام ساليبا", club: "ARS", pos: "DEF", price: 6.5, gwPts: 0, totalPts: 0 },
+      { id: "p3", name: "مارتن أوديغارد", club: "ARS", pos: "MID", price: 8.5, gwPts: 0, totalPts: 0 },
+      { id: "p4", name: "بوكايو ساكا", club: "ARS", pos: "FWD", price: 10.0, gwPts: 0, totalPts: 0 },
+
+      { id: "p5", name: "بارت فيربروخن", club: "BHA", pos: "GK", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p6", name: "يان بول فان هيك", club: "BHA", pos: "DEF", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p7", name: "كاورو ميتوما", club: "BHA", pos: "MID", price: 6.5, gwPts: 0, totalPts: 0 },
+      { id: "p8", name: "جواو بيدرو", club: "BHA", pos: "FWD", price: 6.5, gwPts: 0, totalPts: 0 },
+
+      { id: "p9", name: "إيدرسون مورايش", club: "MCI", pos: "GK", price: 5.5, gwPts: 0, totalPts: 0 },
+      { id: "p10", name: "يوشكو غفارديول", club: "MCI", pos: "DEF", price: 6.0, gwPts: 0, totalPts: 0 },
+      { id: "p11", name: "فيل فودين", club: "MCI", pos: "MID", price: 9.5, gwPts: 0, totalPts: 0 },
+      { id: "p12", name: "إيرلينغ هالاند", club: "MCI", pos: "FWD", price: 14.0, gwPts: 0, totalPts: 0 },
+
+      { id: "p13", name: "أليسون بيكر", club: "LIV", pos: "GK", price: 5.5, gwPts: 0, totalPts: 0 },
+      { id: "p14", name: "فيرجيل فان دايك", club: "LIV", pos: "DEF", price: 6.0, gwPts: 0, totalPts: 0 },
+      { id: "p15", name: "أليكسيس ماك أليستر", club: "LIV", pos: "MID", price: 7.0, gwPts: 0, totalPts: 0 },
+      { id: "p16", name: "محمد صلاح", club: "LIV", pos: "FWD", price: 12.5, gwPts: 0, totalPts: 0 },
+
+      { id: "p17", name: "كيبا أريزابالاغا", club: "BOU", pos: "GK", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p18", name: "ميلوش كيركيز", club: "BOU", pos: "DEF", price: 5.0, gwPts: 0, totalPts: 0 },
+      { id: "p19", name: "جاستن كلويفرت", club: "BOU", pos: "MID", price: 6.0, gwPts: 0, totalPts: 0 },
+      { id: "p20", name: "إيفانيلسون", club: "BOU", pos: "FWD", price: 6.5, gwPts: 0, totalPts: 0 },
+
+      { id: "p21", name: "مارك فليكن", club: "BRE", pos: "GK", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p22", name: "ناثان كولينز", club: "BRE", pos: "DEF", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p23", name: "ميكيل دامسغارد", club: "BRE", pos: "MID", price: 5.5, gwPts: 0, totalPts: 0 },
+      { id: "p24", name: "بريان مبيومو", club: "BRE", pos: "FWD", price: 7.5, gwPts: 0, totalPts: 0 },
+
+      { id: "p25", name: "إيلان ميلييه", club: "LEE", pos: "GK", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p26", name: "جونيور فيربو", club: "LEE", pos: "DEF", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p27", name: "ويلفريد غنونتو", club: "LEE", pos: "MID", price: 5.5, gwPts: 0, totalPts: 0 },
+      { id: "p28", name: "جويل بيرو", club: "LEE", pos: "FWD", price: 6.0, gwPts: 0, totalPts: 0 },
+
+      { id: "p29", name: "غوليلمو فيكاريو", club: "TOT", pos: "GK", price: 5.0, gwPts: 0, totalPts: 0 },
+      { id: "p30", name: "بيدرو بورو", club: "TOT", pos: "DEF", price: 5.5, gwPts: 0, totalPts: 0 },
+      { id: "p31", name: "جيمس ماديسون", club: "TOT", pos: "MID", price: 7.5, gwPts: 0, totalPts: 0 },
+      { id: "p32", name: "دومينيك سولانكي", club: "TOT", pos: "FWD", price: 7.5, gwPts: 0, totalPts: 0 },
+
+      { id: "p33", name: "إيفور باندور", club: "HUL", pos: "GK", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p34", name: "تشارلي هيوز", club: "HUL", pos: "DEF", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p35", name: "أبو كامارا", club: "HUL", pos: "MID", price: 5.0, gwPts: 0, totalPts: 0 },
+      { id: "p36", name: "محمد بيلوومي", club: "HUL", pos: "FWD", price: 5.5, gwPts: 0, totalPts: 0 },
+
+      { id: "p37", name: "جوردان بيكفورد", club: "EVE", pos: "GK", price: 5.0, gwPts: 0, totalPts: 0 },
+      { id: "p38", name: "جاراد برانثويت", club: "EVE", pos: "DEF", price: 5.0, gwPts: 0, totalPts: 0 },
+      { id: "p39", name: "دوايت ماكنيل", club: "EVE", pos: "MID", price: 5.5, gwPts: 0, totalPts: 0 },
+      { id: "p40", name: "إليمان ندياي", club: "EVE", pos: "FWD", price: 6.0, gwPts: 0, totalPts: 0 },
+
+      { id: "p41", name: "روبرت سانشيز", club: "CHE", pos: "GK", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p42", name: "ليفي كولويل", club: "CHE", pos: "DEF", price: 5.0, gwPts: 0, totalPts: 0 },
+      { id: "p43", name: "كول بالمر", club: "CHE", pos: "MID", price: 10.5, gwPts: 0, totalPts: 0 },
+      { id: "p44", name: "نيكولاس جاكسون", club: "CHE", pos: "FWD", price: 7.5, gwPts: 0, totalPts: 0 },
+
+      { id: "p45", name: "نيك بوب", club: "NEW", pos: "GK", price: 5.0, gwPts: 0, totalPts: 0 },
+      { id: "p46", name: "لويس هول", club: "NEW", pos: "DEF", price: 5.0, gwPts: 0, totalPts: 0 },
+      { id: "p47", name: "أنتوني غوردون", club: "NEW", pos: "MID", price: 7.5, gwPts: 0, totalPts: 0 },
+      { id: "p48", name: "ألكسندر إيزاك", club: "NEW", pos: "FWD", price: 9.0, gwPts: 0, totalPts: 0 },
+
+      { id: "p49", name: "إيميليانو مارتينيز", club: "AVL", pos: "GK", price: 5.0, gwPts: 0, totalPts: 0 },
+      { id: "p50", name: "إزري كونسا", club: "AVL", pos: "DEF", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p51", name: "مورغان روجرز", club: "AVL", pos: "MID", price: 6.0, gwPts: 0, totalPts: 0 },
+      { id: "p52", name: "أولي واتكينز", club: "AVL", pos: "FWD", price: 8.5, gwPts: 0, totalPts: 0 },
+
+      { id: "p53", name: "ماتز سيلس", club: "NFO", pos: "GK", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p54", name: "موريلو سانتياغو", club: "NFO", pos: "DEF", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p55", name: "مورغان غيبس وايت", club: "NFO", pos: "MID", price: 6.5, gwPts: 0, totalPts: 0 },
+      { id: "p56", name: "كريس وود", club: "NFO", pos: "FWD", price: 6.5, gwPts: 0, totalPts: 0 },
+
+      { id: "p57", name: "أريانيت موريتش", club: "IPS", pos: "GK", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p58", name: "ليف ديفيس", club: "IPS", pos: "DEF", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p59", name: "أوماري هاتشينسون", club: "IPS", pos: "MID", price: 5.5, gwPts: 0, totalPts: 0 },
+      { id: "p60", name: "ليام ديلاب", club: "IPS", pos: "FWD", price: 5.5, gwPts: 0, totalPts: 0 },
+
+      { id: "p61", name: "أوليفر دوفين", club: "COV", pos: "GK", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p62", name: "بوبي توماس", club: "COV", pos: "DEF", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p63", name: "جاك رودوني", club: "COV", pos: "MID", price: 5.0, gwPts: 0, totalPts: 0 },
+      { id: "p64", name: "حاجي رايت", club: "COV", pos: "FWD", price: 6.0, gwPts: 0, totalPts: 0 },
+
+      { id: "p65", name: "بيرند لينو", club: "FUL", pos: "GK", price: 5.0, gwPts: 0, totalPts: 0 },
+      { id: "p66", name: "أنتوني روبنسون", club: "FUL", pos: "DEF", price: 5.0, gwPts: 0, totalPts: 0 },
+      { id: "p67", name: "إيميل سميث رو", club: "FUL", pos: "MID", price: 5.5, gwPts: 0, totalPts: 0 },
+      { id: "p68", name: "راؤول خيمينيز", club: "FUL", pos: "FWD", price: 5.5, gwPts: 0, totalPts: 0 },
+
+      { id: "p69", name: "أنتوني باترسون", club: "SUN", pos: "GK", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p70", name: "لوك أونين", club: "SUN", pos: "DEF", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p71", name: "كريس ريغ", club: "SUN", pos: "MID", price: 5.0, gwPts: 0, totalPts: 0 },
+      { id: "p72", name: "ويلسون إيسيدور", club: "SUN", pos: "FWD", price: 5.5, gwPts: 0, totalPts: 0 },
+
+      { id: "p73", name: "أندريه أونانا", club: "MUN", pos: "GK", price: 5.0, gwPts: 0, totalPts: 0 },
+      { id: "p74", name: "ليساندرو مارتينيز", club: "MUN", pos: "DEF", price: 5.0, gwPts: 0, totalPts: 0 },
+      { id: "p75", name: "برونو فيرنانديز", club: "MUN", pos: "MID", price: 8.5, gwPts: 0, totalPts: 0 },
+      { id: "p76", name: "راسموس هويلوند", club: "MUN", pos: "FWD", price: 7.0, gwPts: 0, totalPts: 0 },
+
+      { id: "p77", name: "دين هندرسون", club: "CRY", pos: "GK", price: 4.5, gwPts: 0, totalPts: 0 },
+      { id: "p78", name: "مارك غيهي", club: "CRY", pos: "DEF", price: 5.0, gwPts: 0, totalPts: 0 },
+      { id: "p79", name: "إيبيريشي إيزي", club: "CRY", pos: "MID", price: 7.0, gwPts: 0, totalPts: 0 },
+      { id: "p80", name: "جان فيليب ماتيتا", club: "CRY", pos: "FWD", price: 7.0, gwPts: 0, totalPts: 0 }
+    ];
+
+    const FORMATIONS = {
+      "3-2-1": { GK: 1, DEF: 3, MID: 2, FWD: 1 },
+      "2-3-1": { GK: 1, DEF: 2, MID: 3, FWD: 1 },
+      "3-1-2": { GK: 1, DEF: 3, MID: 1, FWD: 2 }
+    };
+
+    const POS_AR = { GK: "حارس", DEF: "دفاع", MID: "وسط", FWD: "هجوم" };
+
+    function makeDefaultAccountId() {
+      return "ML-USR-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    }
+
+    function createDefaultDb() {
+      return {
+        account: {
+          accountId: makeDefaultAccountId(),
+          username: "مدير الفريق"
+        },
+        gameweek: 12,
+        marketStatus: "OPEN",
+        adminPass: DEFAULT_ADMIN_PASS,
+        lastSyncLabel: "2026-11-29 • محدث",
+        eplStandings: INITIAL_EPL_STANDINGS.map(r => ({ ...r })),
+        fixtures: INITIAL_FIXTURES.map(f => ({ ...f })),
+        players: INITIAL_PLAYERS.map(p => ({ ...p })),
+        activeTeamId: "team_main_1",
+        teams: [
+          {
+            id: "team_main_1",
+            name: "فريقي الأساسي",
+            formation: "3-2-1",
+            starters: [],
+            bench: null,
+            captainId: null,
+            viceCaptainId: null,
+            gwPoints: 0,
+            totalPoints: 0
+          }
+        ]
+      };
+    }
+
+    function loadDb() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (!raw) return createDefaultDb();
+        const parsed = JSON.parse(raw);
+        const def = createDefaultDb();
+        return {
+          ...def,
+          ...parsed,
+          account: { ...def.account, ...(parsed.account || {}) },
+          eplStandings: Array.isArray(parsed.eplStandings) && parsed.eplStandings.length ? parsed.eplStandings : def.eplStandings,
+          fixtures: Array.isArray(parsed.fixtures) && parsed.fixtures.length > 10 ? parsed.fixtures : def.fixtures,
+          players: Array.isArray(parsed.players) && parsed.players.length ? parsed.players : def.players,
+          teams: Array.isArray(parsed.teams) && parsed.teams.length ? parsed.teams : def.teams
+        };
+      } catch (e) {
+        return createDefaultDb();
+      }
+    }
+
+    let db = loadDb();
+    let isSupervisorSession = false;
+    let activeViewId = "squad";
+    let fantasyRankSubMode = "teams";
+
+    function persistDb() {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+    }
+
+    function notify(msg) {
+      const el = document.getElementById("appToast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(notify._t);
+      notify._t = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function getClub(id) {
+      return CLUBS.find(c => c.id === id) || CLUBS[0];
+    }
+
+    function getPlayer(id) {
+      return db.players.find(p => p.id === id) || null;
+    }
+
+    function getCurrentTeam() {
+      let t = db.teams.find(item => item.id === db.activeTeamId);
+      if (!t) {
+        t = db.teams[0];
+        db.activeTeamId = t.id;
+      }
+      if (!Array.isArray(t.starters)) t.starters = [];
+      if (t.bench === undefined) t.bench = null;
+      return t;
+    }
+
+    function getTeamSquadIds(team) {
+      const list = [...(team.starters || [])];
+      if (team.bench) list.push(team.bench);
+      return list;
+    }
+
+    function getInitials(name) {
+      const w = name.trim().split(/\s+/);
+      return w.length === 1 ? w[0].slice(0, 2) : (w[0][0] + (w[1][0] || "")).toUpperCase();
+    }
+
+    function isMarketLockedForMember() {
+      return db.marketStatus === "LOCKED" && !isSupervisorSession;
+    }
+
+    function openMainView(viewName) {
+      activeViewId = viewName;
+      document.querySelectorAll("[id^='view-']").forEach(sec => {
+        sec.classList.toggle("hidden", sec.id !== `view-${viewName}`);
+      });
+      document.querySelectorAll(".taskbar-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.id === `dock-${viewName}`);
+      });
+      renderAllViews();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateTopSummaryAndHeader() {
+      const team = getCurrentTeam();
+      const squadPlayers = getTeamSquadIds(team).map(getPlayer).filter(Boolean);
+      const spent = squadPlayers.reduce((sum, p) => sum + p.price, 0);
+      const remaining = Math.max(0, 100 - spent).toFixed(1);
+
+      const sortedTeams = [...db.teams].sort((a, b) => (b.totalPoints || 0) - (a.totalPoints || 0));
+      const rankIndex = sortedTeams.findIndex(t => t.id === team.id);
+      const rankNum = rankIndex >= 0 ? rankIndex + 1 : 1;
+
+      document.getElementById("summaryPlayersCount").textContent = `${squadPlayers.length} / 8`;
+      document.getElementById("summaryBudget").textContent = `${remaining}m`;
+      document.getElementById("summaryRank").textContent = `#${rankNum}`;
+
+      const marketLabel = db.marketStatus === "LOCKED" ? "السوق مغلق" : "السوق مفتوح";
+      document.getElementById("headerSubInfo").textContent = `الجولة ${db.gameweek} • ${marketLabel}`;
+
+      const badge = document.getElementById("accountRoleBadge");
+      if (isSupervisorSession) {
+        badge.textContent = `مشرف • ${db.account.username}`;
+        badge.classList.add("admin-role");
+      } else {
+        badge.textContent = `${db.account.username} (${db.account.accountId})`;
+        badge.classList.remove("admin-role");
+      }
+
+      const lockedNoticeSquad = document.getElementById("squadMarketLockNotice");
+      const lockedNoticeMarket = document.getElementById("marketLockNotice");
+      const isLocked = isMarketLockedForMember();
+      lockedNoticeSquad.classList.toggle("hidden", !isLocked);
+      lockedNoticeMarket.classList.toggle("hidden", !isLocked);
+    }
+
+    function renderSquadView() {
+      const team = getCurrentTeam();
+      const switcher = document.getElementById("teamSwitcherSelect");
+      switcher.innerHTML = db.teams.map(t => `<option value="${t.id}" ${t.id === team.id ? "selected" : ""}>${t.name}</option>`).join("");
+
+      document.getElementById("teamNameInput").value = team.name;
+      document.getElementById("formationSelect").value = team.formation;
+
+      const starters = (team.starters || []).map(getPlayer).filter(Boolean);
+      const capSel = document.getElementById("captainSelect");
+      const vcSel = document.getElementById("viceCaptainSelect");
+
+      capSel.innerHTML = `<option value="">-- اختر القائد --</option>` +
+        starters.map(p => `<option value="${p.id}" ${team.captainId === p.id ? "selected" : ""}>${p.name}</option>`).join("");
+
+      vcSel.innerHTML = `<option value="">-- اختر نائب القائد --</option>` +
+        starters.filter(p => p.id !== team.captainId)
+          .map(p => `<option value="${p.id}" ${team.viceCaptainId === p.id ? "selected" : ""}>${p.name}</option>`).join("");
+
+      const limits = FORMATIONS[team.formation] || FORMATIONS["3-2-1"];
+      const pitchEl = document.getElementById("pitchArea");
+      const lines = [
+        { key: "FWD", title: "هجوم" },
+        { key: "MID", title: "وسط" },
+        { key: "DEF", title: "دفاع" },
+        { key: "GK", title: "حارس" }
+      ];
+
+      pitchEl.innerHTML = lines.map(line => {
+        const needed = limits[line.key];
+        const found = starters.filter(p => p.pos === line.key);
+        const cards = [];
+        for (let i = 0; i < needed; i++) {
+          const p = found[i] || null;
+          if (p) {
+            const club = getClub(p.club);
+            const isC = team.captainId === p.id;
+            const isVC = team.viceCaptainId === p.id;
+            cards.push(`
+              <div class="slot-card filled">
+                ${isC ? `<span class="cap-badge cap-c">C</span>` : ""}
+                ${isVC ? `<span class="cap-badge cap-vc">VC</span>` : ""}
+                <div style="font-size:0.7rem; color:var(--neon-green); font-weight:800;">${POS_AR[p.pos]} • ${p.gwPts}ن</div>
+                <div class="player-avatar" style="background:${club.primary}; color:${club.secondary};">${getInitials(p.name)}</div>
+                <div class="slot-name" title="${p.name}">${p.name}</div>
+                <div class="slot-meta">${club.id} • ${p.price.toFixed(1)}m</div>
+                <div class="slot-btns">
+                  <button class="btn btn-green btn-sm" onclick="setCaptain('${p.id}')">C</button>
+                  <button class="btn btn-purple btn-sm" onclick="setViceCaptain('${p.id}')">VC</button>
+                  <button class="btn btn-ghost btn-sm" onclick="swapStarterBench('${p.id}')">⇄</button>
+                  <button class="btn btn-danger btn-sm" onclick="removeFromSquad('${p.id}')">×</button>
+                </div>
+              </div>
+            `);
+          } else {
+            cards.push(`
+              <div class="slot-card">
+                <div style="font-size:0.72rem; color:var(--text-muted); font-weight:800;">${line.title}</div>
+                <div class="player-avatar" style="background:rgba(255,255,255,0.08); color:#fff;">+</div>
+                <div class="slot-name" style="color:var(--text-muted);">شاغر</div>
+              </div>
+            `);
+          }
+        }
+        return `<div class="pitch-row">${cards.join("")}</div>`;
+      }).join("");
+
+      const benchEl = document.getElementById("benchArea");
+      const benchPlayer = team.bench ? getPlayer(team.bench) : null;
+      if (benchPlayer) {
+        const bClub = getClub(benchPlayer.club);
+        benchEl.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="player-avatar" style="margin:0; background:${bClub.primary}; color:${bClub.secondary};">${getInitials(benchPlayer.name)}</div>
+            <div>
+              <div style="font-weight:900; color:var(--neon-green);">الاحتياط (1 من 1): ${benchPlayer.name}</div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">${POS_AR[benchPlayer.pos]} • ${bClub.name} • ${benchPlayer.price.toFixed(1)}m</div>
+            </div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="removeFromSquad('${benchPlayer.id}')">إزالة</button>
+        `;
+      } else {
+        benchEl.innerHTML = `
+          <div>
+            <div style="font-weight:900;">الاحتياط (0 من 1)</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">يمكن إضافة لاعب احتياط واحد فقط ليصبح المجموع 8 لاعبين.</div>
+          </div>
+        `;
+      }
+    }
+
+    function changeFormation(fmt) {
+      if (isMarketLockedForMember()) {
+        notify("السوق مغلق حالياً من قِبل المشرف");
+        renderSquadView();
+        return;
+      }
+      if (!FORMATIONS[fmt]) return;
+      const team = getCurrentTeam();
+      team.formation = fmt;
+      const limits = FORMATIONS[fmt];
+      const counts = { GK: 0, DEF: 0, MID: 0, FWD: 0 };
+      const kept = [];
+      for (const pid of team.starters) {
+        const p = getPlayer(pid);
+        if (!p) continue;
+        if (counts[p.pos] < limits[p.pos]) {
+          kept.push(pid);
+          counts[p.pos]++;
+        } else if (!team.bench) {
+          team.bench = pid;
+        }
+      }
+      team.starters = kept;
+      persistDb();
+      renderAllViews();
+      notify(`تم تغيير الخطة إلى ${fmt}`);
+    }
+
+    function setCaptain(pid) {
+      if (isMarketLockedForMember()) {
+        notify("السوق مغلق حالياً من قِبل المشرف");
+        return;
+      }
+      const team = getCurrentTeam();
+      if (!team.starters.includes(pid)) return;
+      if (team.viceCaptainId === pid) team.viceCaptainId = null;
+      team.captainId = pid;
+      persistDb();
+      renderSquadView();
+      notify(`تم تعيين ${getPlayer(pid).name} قائداً`);
+    }
+
+    function setViceCaptain(pid) {
+      if (isMarketLockedForMember()) {
+        notify("السوق مغلق حالياً من قِبل المشرف");
+        return;
+      }
+      const team = getCurrentTeam();
+      if (!team.starters.includes(pid) || team.captainId === pid) return;
+      team.viceCaptainId = pid;
+      persistDb();
+      renderSquadView();
+      notify(`تم تعيين ${getPlayer(pid).name} نائباً للقائد`);
+    }
+
+    function selectCaptainFromDropdown(val) {
+      if (isMarketLockedForMember()) {
+        notify("السوق مغلق حالياً من قِبل المشرف");
+        renderSquadView();
+        return;
+      }
+      const team = getCurrentTeam();
+      team.captainId = val || null;
+      if (team.viceCaptainId === team.captainId) team.viceCaptainId = null;
+      persistDb();
+      renderSquadView();
+    }
+
+    function selectViceCaptainFromDropdown(val) {
+      if (isMarketLockedForMember()) {
+        notify("السوق مغلق حالياً من قِبل المشرف");
+        renderSquadView();
+        return;
+      }
+      const team = getCurrentTeam();
+      team.viceCaptainId = val || null;
+      persistDb();
+      renderSquadView();
+    }
+
+    function swapStarterBench(starterId) {
+      if (isMarketLockedForMember()) {
+        notify("السوق مغلق حالياً من قِبل المشرف");
+        return;
+      }
+      const team = getCurrentTeam();
+      if (!team.bench) {
+        notify("لا يوجد لاعب احتياط للتبديل معه");
+        return;
+      }
+      const starter = getPlayer(starterId);
+      const benchP = getPlayer(team.bench);
+      if (!starter || !benchP) return;
+
+      const limits = FORMATIONS[team.formation];
+      const others = team.starters.filter(id => id !== starterId).map(getPlayer).filter(Boolean);
+      if (others.filter(p => p.pos === benchP.pos).length >= limits[benchP.pos]) {
+        notify(`الحد الأقصى لمركز ${POS_AR[benchP.pos]} في خطة ${team.formation} مكتمل`);
+        return;
+      }
+
+      const idx = team.starters.indexOf(starterId);
+      const oldBench = team.bench;
+      team.starters[idx] = oldBench;
+      team.bench = starterId;
+      if (team.captainId === starterId) team.captainId = oldBench;
+      persistDb();
+      renderSquadView();
+      notify("تم التبديل بين الأساسي والاحتياط");
+    }
+
+    function addToSquad(playerId) {
+      if (isMarketLockedForMember()) {
+        notify("السوق مغلق حالياً ولا يمكن الشراء");
+        return;
+      }
+      const team = getCurrentTeam();
+      const p = getPlayer(playerId);
+      if (!p) return;
+
+      const allIds = getTeamSquadIds(team);
+      if (allIds.includes(playerId)) {
+        notify("اللاعب موجود بالفعل في التشكيلة");
+        return;
+      }
+      if (allIds.length >= 8) {
+        notify("الحد الأقصى 8 لاعبين (7 أساسيين + 1 احتياط)");
+        return;
+      }
+
+      const clubCount = allIds.map(getPlayer).filter(Boolean).filter(x => x.club === p.club).length;
+      if (clubCount >= 3) {
+        notify("الحد الأقصى 3 لاعبين من نفس النادي");
+        return;
+      }
+
+      const spent = allIds.map(getPlayer).filter(Boolean).reduce((s, x) => s + x.price, 0);
+      if (spent + p.price > 100.0) {
+        notify("الميزانية المتبقية غير كافية");
+        return;
+      }
+
+      const limits = FORMATIONS[team.formation] || FORMATIONS["3-2-1"];
+      const starters = team.starters.map(getPlayer).filter(Boolean);
+      const posCount = starters.filter(x => x.pos === p.pos).length;
+
+      if (team.starters.length < 7 && posCount < limits[p.pos]) {
+        team.starters.push(playerId);
+        if (!team.captainId) team.captainId = playerId;
+        else if (!team.viceCaptainId && team.captainId !== playerId) team.viceCaptainId = playerId;
+        notify(`تمت إضافة ${p.name} للأساسيين`);
+      } else if (!team.bench) {
+        team.bench = playerId;
+        notify(`تمت إضافة ${p.name} كـ لاعب احتياط`);
+      } else {
+        notify(`المركز ${POS_AR[p.pos]} مكتمل في الخطة والاحتياط مشغول`);
+        return;
+      }
+
+      persistDb();
+      renderAllViews();
+    }
+
+    function removeFromSquad(playerId) {
+      if (isMarketLockedForMember()) {
+        notify("السوق مغلق حالياً ولا يمكن إزالة اللاعبين");
+        return;
+      }
+      const team = getCurrentTeam();
+      team.starters = team.starters.filter(id => id !== playerId);
+      if (team.bench === playerId) team.bench = null;
+      if (team.captainId === playerId) team.captainId = team.starters[0] || null;
+      if (team.viceCaptainId === playerId) team.viceCaptainId = null;
+      persistDb();
+      renderAllViews();
+      notify("تمت إزالة اللاعب");
+    }
+
+    function clearCurrentSquad() {
+      if (isMarketLockedForMember()) {
+        notify("السوق مغلق حالياً من قِبل المشرف");
+        return;
+      }
+      const team = getCurrentTeam();
+      team.starters = [];
+      team.bench = null;
+      team.captainId = null;
+      team.viceCaptainId = null;
+      persistDb();
+      renderAllViews();
+      notify("تم تفريغ التشكيلة");
+    }
+
+    function saveTeamName() {
+      const team = getCurrentTeam();
+      const val = document.getElementById("teamNameInput").value.trim();
+      if (!val) return;
+      team.name = val;
+      persistDb();
+      renderAllViews();
+      notify("تم حفظ اسم الفريق");
+    }
+
+    function createNewTeamForAccount() {
+      const num = db.teams.length + 1;
+      const newTeam = {
+        id: "team_" + Date.now(),
+        name: `فريق ${num}`,
+        formation: "3-2-1",
+        starters: [],
+        bench: null,
+        captainId: null,
+        viceCaptainId: null,
+        gwPoints: 0,
+        totalPoints: 0
+      };
+      db.teams.push(newTeam);
+      db.activeTeamId = newTeam.id;
+      persistDb();
+      renderAllViews();
+      notify(`تم إنشاء ${newTeam.name} وحفظه في حسابك`);
+    }
+
+    function switchActiveTeam(teamId) {
+      db.activeTeamId = teamId;
+      persistDb();
+      renderAllViews();
+    }
+
+    function renderMarket() {
+      const team = getCurrentTeam();
+      const pickedSet = new Set(getTeamSquadIds(team));
+      const q = (document.getElementById("marketSearchInput").value || "").trim().toLowerCase();
+      const pos = document.getElementById("marketPosFilter").value;
+      const club = document.getElementById("marketClubFilter").value;
+      const locked = isMarketLockedForMember();
+
+      const filtered = db.players.filter(p => {
+        const c = getClub(p.club);
+        const okPos = pos === "ALL" || p.pos === pos;
+        const okClub = club === "ALL" || p.club === club;
+        const okQ = !q || p.name.toLowerCase().includes(q) || c.name.toLowerCase().includes(q);
+        return okPos && okClub && okQ;
+      });
+
+      document.getElementById("marketCountText").textContent = `${filtered.length} لاعب`;
+      const grid = document.getElementById("marketPlayersGrid");
+      grid.innerHTML = filtered.map(p => {
+        const c = getClub(p.club);
+        const isPicked = pickedSet.has(p.id);
+        return `
+          <div class="market-player-card">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <div class="player-avatar" style="margin:0; width:38px; height:38px; font-size:0.8rem; background:${c.primary}; color:${c.secondary};">${c.id}</div>
+              <div style="min-width:0;">
+                <div style="font-weight:800; font-size:0.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</div>
+                <div style="font-size:0.76rem; color:var(--text-muted);">${c.name} • ${POS_AR[p.pos]} • ${p.price.toFixed(1)}m</div>
+              </div>
+            </div>
+            <div>
+              ${
+                isPicked
+                  ? `<button class="btn btn-danger btn-sm" ${locked ? "disabled" : ""} onclick="removeFromSquad('${p.id}')">إزالة</button>`
+                  : `<button class="btn btn-green btn-sm" ${locked ? "disabled" : ""} onclick="addToSquad('${p.id}')">شراء</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function switchFantasyRankMode(mode) {
+      fantasyRankSubMode = mode;
+      document.getElementById("fantasyTeamsTableWrap").classList.toggle("hidden", mode !== "teams");
+      document.getElementById("fantasyPlayersTableWrap").classList.toggle("hidden", mode !== "players");
+      document.getElementById("btnSubTeamsRank").className = mode === "teams" ? "btn btn-green btn-sm" : "btn btn-ghost btn-sm";
+      document.getElementById("btnSubPlayersRank").className = mode === "players" ? "btn btn-green btn-sm" : "btn btn-ghost btn-sm";
+      renderFantasyRank();
+    }
+
+    function renderFantasyRank() {
+      const sortedTeams = [...db.teams].sort((a, b) => (b.totalPoints || 0) - (a.totalPoints || 0) || (b.gwPoints || 0) - (a.gwPoints || 0));
+      document.getElementById("fantasyTeamsBody").innerHTML = sortedTeams.map((t, i) => `
+        <tr>
+          <td><strong>${i + 1}</strong></td>
+          <td><strong>${t.name}</strong></td>
+          <td>${db.account.username}</td>
+          <td>${t.formation}</td>
+          <td>${t.gwPoints || 0}</td>
+          <td><strong style="color:var(--neon-green);">${t.totalPoints || 0}</strong></td>
+        </tr>
+      `).join("");
+
+      const sortedPlayers = [...db.players].sort((a, b) => (b.totalPts || 0) - (a.totalPts || 0) || (b.gwPts || 0) - (a.gwPts || 0));
+      document.getElementById("fantasyPlayersBody").innerHTML = sortedPlayers.map((p, i) => {
+        const c = getClub(p.club);
+        return `
+          <tr>
+            <td><strong>${i + 1}</strong></td>
+            <td><strong>${p.name}</strong></td>
+            <td>${c.name}</td>
+            <td>${POS_AR[p.pos]}</td>
+            <td>${p.price.toFixed(1)}m</td>
+            <td>${p.gwPts || 0}</td>
+            <td><strong style="color:var(--neon-green);">${p.totalPts || 0}</strong></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function sortEplTableInPlace() {
+      db.eplStandings.sort((a, b) => {
+        if (b.pts !== a.pts) return b.pts - a.pts;
+        const gdA = a.gf - a.ga;
+        const gdB = b.gf - b.ga;
+        if (gdB !== gdA) return gdB - gdA;
+        return b.gf - a.gf;
+      });
+    }
+
+    function syncEplTableAuto(showMsg = false) {
+      const clubPtsMap = {};
+      db.players.forEach(p => {
+        clubPtsMap[p.club] = (clubPtsMap[p.club] || 0) + (p.gwPts || 0);
+      });
+
+      db.eplStandings.forEach(row => {
+        const extra = clubPtsMap[row.clubId] || 0;
+        const prev = row._syncedGwPts || 0;
+        if (extra !== prev) {
+          const diff = extra - prev;
+          if (diff >= 10) {
+            row.pts += 3;
+            row.won += 1;
+            row.played += 1;
+            row.gf += 2;
+          }
+          row._syncedGwPts = extra;
+        }
+      });
+
+      sortEplTableInPlace();
+      db.lastSyncLabel = new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" });
+      persistDb();
+      renderEplTable();
+      if (showMsg) notify("تم تحديث جدول الدوري الإنجليزي تلقائياً");
+    }
+
+    function simulateMatchdayUpdate() {
+      const topRow = db.eplStandings[0];
+      const midRow = db.eplStandings[5];
+      if (topRow && midRow) {
+        topRow.played += 1;
+        topRow.won += 1;
+        topRow.gf += 2;
+        topRow.pts += 3;
+
+        midRow.played += 1;
+        midRow.lost += 1;
+        midRow.ga += 2;
+
+        db.fixtures.unshift({
+          gw: db.gameweek,
+          date: "2026-11-29",
+          timeAst: "21:00",
+          home: topRow.clubId,
+          away: midRow.clubId,
+          score: "2 - 0",
+          status: "FT",
+          venue: "ملعب الدوري"
+        });
+      }
+      sortEplTableInPlace();
+      db.lastSyncLabel = new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" });
+      persistDb();
+      renderEplTable();
+      renderFixtures();
+      notify("تمت محاكاة نتيجة وتحديث الجدول وتاريخ المباريات");
+    }
+
+    function renderEplTable() {
+      sortEplTableInPlace();
+      document.getElementById("eplSyncMetaText").textContent = `آخر تحديث تلقائي: ${db.lastSyncLabel} • ترتيب حسب النقاط وفارق الأهداف.`;
+      document.getElementById("eplTableBody").innerHTML = db.eplStandings.map((r, i) => {
+        const c = getClub(r.clubId);
+        const gd = r.gf - r.ga;
+        const gdText = gd > 0 ? `+${gd}` : `${gd}`;
+        return `
+          <tr>
+            <td><strong>${i + 1}</strong></td>
+            <td><strong>${c.name}</strong></td>
+            <td>${r.played}</td>
+            <td>${r.won}</td>
+            <td>${r.drawn}</td>
+            <td>${r.lost}</td>
+            <td>${r.gf}</td>
+            <td>${r.ga}</td>
+            <td>${gdText}</td>
+            <td><strong style="color:var(--neon-green);">${r.pts}</strong></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function populateFixtureGwOptions() {
+      const sel = document.getElementById("fixtureGwFilter");
+      if (!sel) return;
+      const currentVal = sel.value || "ALL";
+      const gws = [...new Set(db.fixtures.map(f => f.gw))].filter(n => !Number.isNaN(n)).sort((a, b) => a - b);
+      sel.innerHTML = `<option value="ALL">كل الجولات (${db.fixtures.length} مباراة)</option>` +
+        gws.map(g => `<option value="${g}">الجولة ${g}</option>`).join("");
+      if ([...sel.options].some(o => o.value === currentVal)) {
+        sel.value = currentVal;
+      }
+    }
+
+    function renderFixtures() {
+      populateFixtureGwOptions();
+      const gwSel = document.getElementById("fixtureGwFilter").value;
+      const q = (document.getElementById("fixtureSearchInput").value || "").trim().toLowerCase();
+
+      const list = db.fixtures.filter(f => {
+        const homeName = getClub(f.home).name;
+        const awayName = getClub(f.away).name;
+        const okGw = gwSel === "ALL" || String(f.gw) === gwSel;
+        const okQ = !q || homeName.toLowerCase().includes(q) || awayName.toLowerCase().includes(q) || String(f.gw).includes(q);
+        return okGw && okQ;
+      });
+
+      document.getElementById("fixturesBody").innerHTML = list.map(f => {
+        const h = getClub(f.home);
+        const a = getClub(f.away);
+        const badgeClass = f.status === "FT" ? "status-ft" : "status-ns";
+        return `
+          <tr>
+            <td><strong>الجولة ${f.gw}</strong></td>
+            <td>${f.date}</td>
+            <td>${f.timeAst}</td>
+            <td><strong>${h.name}</strong> ضد <strong>${a.name}</strong></td>
+            <td><span class="status-pill ${badgeClass}">${f.score}</span></td>
+            <td>${f.venue || "-"}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function savePermanentUserProfile() {
+      const nameVal = document.getElementById("permUsernameInput").value.trim();
+      if (!nameVal) {
+        notify("اكتب اسم المستخدم أولاً");
+        return;
+      }
+      db.account.username = nameVal;
+      persistDb();
+      updateTopSummaryAndHeader();
+      renderFantasyRank();
+      notify("تم حفظ بيانات الحساب وفرقك بشكل دائم");
+    }
+
+    function exportAccountBackupJson() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `masterleague-backup-${db.account.accountId}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      notify("تم تنزيل نسخة JSON من حسابك وبياناتك");
+    }
+
+    function applyParsedJsonPayload(data) {
+      let updated = false;
+      if (Array.isArray(data.standings) && data.standings.length > 0) {
+        data.standings.forEach(item => {
+          const cid = item.clubId || mapTeamNameToId(item.team || item.club || item.name);
+          const target = db.eplStandings.find(r => r.clubId === cid);
+          if (target) {
+            if (typeof item.played === "number") target.played = item.played;
+            if (typeof item.won === "number") target.won = item.won;
+            if (typeof item.drawn === "number") target.drawn = item.drawn;
+            if (typeof item.lost === "number") target.lost = item.lost;
+            if (typeof item.gf === "number") target.gf = item.gf;
+            if (typeof item.ga === "number") target.ga = item.ga;
+            if (typeof item.pts === "number") target.pts = item.pts;
+            updated = true;
+          }
+        });
+        sortEplTableInPlace();
+      }
+      if (Array.isArray(data.matches) && data.matches.length > 0) {
+        db.fixtures = normalizeMatchesJsonPayload(data);
+        updated = true;
+      } else if (Array.isArray(data.fixtures) && data.fixtures.length > 0) {
+        db.fixtures = [...normalizeMatchesJsonPayload(data.fixtures), ...db.fixtures];
+        updated = true;
+      }
+      if (updated) {
+        db.lastSyncLabel = new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" }) + " • JSON";
+        persistDb();
+        renderAllViews();
+        notify(`تم تطبيق ملف JSON وتحديث ${db.fixtures.length} مباراة تلقائياً`);
+      } else {
+        notify("لم يتم العثور على حقول matches أو fixtures أو standings صالحة في ملف JSON");
+      }
+    }
+        });
+        sortEplTableInPlace();
+      }
+      if (Array.isArray(data.fixtures) && data.fixtures.length > 0) {
+        db.fixtures = [...data.fixtures, ...db.fixtures];
+        updated = true;
+      }
+      if (updated) {
+        db.lastSyncLabel = new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" }) + " • JSON";
+        persistDb();
+        renderAllViews();
+        notify("تم تطبيق ملف JSON وتحديث الجدول والمباريات تلقائياً");
+      } else {
+        notify("لم يتم العثور على حقول standings أو fixtures صالحة في ملف JSON");
+      }
+    }
+
+    function handleJsonFileUpload(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          document.getElementById("jsonRawTextarea").value = JSON.stringify(parsed, null, 2);
+          applyParsedJsonPayload(parsed);
+        } catch (err) {
+          notify("ملف JSON غير صالح أو يحتوي على خطأ في الصياغة");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function applyJsonTextInput() {
+      const raw = document.getElementById("jsonRawTextarea").value.trim();
+      if (!raw) {
+        notify("أدخل أو ارفع محتوى JSON أولاً");
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        applyParsedJsonPayload(parsed);
+      } catch (err) {
+        notify("صيغة JSON غير صحيحة");
+      }
+    }
+
+    function fillSampleJsonTemplate() {
+      const sample = {
+        standings: [
+          { clubId: "ARS", played: 12, won: 10, drawn: 1, lost: 1, gf: 20, ga: 7, pts: 31 },
+          { clubId: "MCI", played: 12, won: 8, drawn: 1, lost: 3, gf: 24, ga: 14, pts: 25 }
+        ],
+        fixtures: [
+          { gw: 13, date: "2026-12-05", timeAst: "18:00", home: "ARS", away: "NEW", score: "3 - 0", status: "FT", venue: "ملعب الإمارات" }
+        ]
+      };
+      document.getElementById("jsonRawTextarea").value = JSON.stringify(sample, null, 2);
+    }
+
+    function loginAsSupervisor() {
+      const pass = document.getElementById("supervisorPassInput").value;
+      if (pass === db.adminPass) {
+        isSupervisorSession = true;
+        document.getElementById("supervisorPassInput").value = "";
+        renderAccountAdminView();
+        updateTopSummaryAndHeader();
+        notify("تم تسجيل الدخول كمشرف");
+      } else {
+        notify("كلمة سر المشرف غير صحيحة");
+      }
+    }
+
+    function logoutSupervisorToMember() {
+      isSupervisorSession = false;
+      renderAccountAdminView();
+      updateTopSummaryAndHeader();
+      notify("تمت العودة إلى وضع العضو");
+    }
+
+    function applyRealMarketStatus(val) {
+      if (!isSupervisorSession) return;
+      db.marketStatus = val === "LOCKED" ? "LOCKED" : "OPEN";
+      persistDb();
+      updateTopSummaryAndHeader();
+      renderMarket();
+      notify(db.marketStatus === "LOCKED" ? "تم إغلاق السوق فعلياً على الأعضاء" : "تم فتح السوق فعلياً");
+    }
+
+    function applyRealGameweekChange() {
+      if (!isSupervisorSession) return;
+      const g = parseInt(document.getElementById("adminGwInput").value, 10);
+      if (Number.isNaN(g) || g < 1 || g > 38) {
+        notify("أدخل رقم جولة صحيح بين 1 و 38");
+        return;
+      }
+      db.gameweek = g;
+      persistDb();
+      updateTopSummaryAndHeader();
+      notify(`تم تحديث الجولة الحالية إلى الجولة ${g}`);
+    }
+
+    function applyRealPasswordChange() {
+      if (!isSupervisorSession) return;
+      const np = document.getElementById("adminNewPassInput").value.trim();
+      if (np.length < 4) {
+        notify("كلمة السر يجب أن تكون 4 أحرف على الأقل");
+        return;
+      }
+      db.adminPass = np;
+      document.getElementById("adminNewPassInput").value = "";
+      persistDb();
+      notify("تم تحديث كلمة سر المشرف بنجاح");
+    }
+
+    function setAdminPlayerGw(pid, val) {
+      if (!isSupervisorSession) return;
+      const p = getPlayer(pid);
+      if (!p) return;
+      const num = parseInt(val, 10);
+      p.gwPts = Number.isNaN(num) ? 0 : num;
+      persistDb();
+      syncEplTableAuto(false);
+    }
+
+    function distributeRoundPointsNow() {
+      if (!isSupervisorSession) return;
+      db.players.forEach(p => {
+        p.totalPts = (p.totalPts || 0) + (p.gwPts || 0);
+      });
+
+      db.teams.forEach(t => {
+        const starters = (t.starters || []).map(getPlayer).filter(Boolean);
+        const bench = t.bench ? getPlayer(t.bench) : null;
+        const cap = getPlayer(t.captainId);
+        const vc = getPlayer(t.viceCaptainId);
+
+        let activeCapId = t.captainId;
+        if ((!cap || (cap.gwPts || 0) === 0) && vc && (vc.gwPts || 0) > 0) {
+          activeCapId = vc.id;
+        }
+
+        let gwSum = 0;
+        let missedStarter = false;
+        starters.forEach(st => {
+          const pts = st.gwPts || 0;
+          if (pts === 0) missedStarter = true;
+          gwSum += pts * (st.id === activeCapId ? 2 : 1);
+        });
+
+        if (missedStarter && bench && (bench.gwPts || 0) > 0) {
+          gwSum += (bench.gwPts || 0) * (bench.id === activeCapId ? 2 : 1);
+        }
+
+        t.gwPoints = gwSum;
+        t.totalPoints = (t.totalPoints || 0) + gwSum;
+      });
+
+      syncEplTableAuto(false);
+      persistDb();
+      renderAllViews();
+      notify(`تم توزيع نقاط الجولة ${db.gameweek} على الفرق`);
+    }
+
+    function resetLeagueDataKeepAccount() {
+      if (!isSupervisorSession) return;
+      const savedAccount = { ...db.account };
+      const savedPass = db.adminPass;
+      const fresh = createDefaultDb();
+      fresh.account = savedAccount;
+      fresh.adminPass = savedPass;
+      db = fresh;
+      persistDb();
+      renderAllViews();
+      notify("تمت إعادة ضبط بيانات الدوري مع الحفاظ على حسابك");
+    }
+
+    function renderAccountAdminView() {
+      document.getElementById("permUsernameInput").value = db.account.username;
+      document.getElementById("permAccountIdInput").value = db.account.accountId;
+
+      document.getElementById("supervisorLoginForm").classList.toggle("hidden", isSupervisorSession);
+      document.getElementById("supervisorControlsPanel").classList.toggle("hidden", !isSupervisorSession);
+
+      if (isSupervisorSession) {
+        document.getElementById("adminMarketStatusSelect").value = db.marketStatus;
+        document.getElementById("adminGwInput").value = db.gameweek;
+        document.getElementById("adminPlayersPointsBody").innerHTML = db.players.slice(0, 24).map(p => `
+          <tr>
+            <td><strong>${p.name}</strong></td>
+            <td>${getClub(p.club).name}</td>
+            <td><input type="number" value="${p.gwPts || 0}" style="width:76px;" onchange="setAdminPlayerGw('${p.id}', this.value)" /></td>
+            <td>${p.totalPts || 0}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function populateClubSelectFilter() {
+      const sel = document.getElementById("marketClubFilter");
+      sel.innerHTML = `<option value="ALL">كل الأندية (20)</option>` +
+        CLUBS.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+    }
+
+    function renderAllViews() {
+      updateTopSummaryAndHeader();
+      renderSquadView();
+      renderMarket();
+      renderFantasyRank();
+      renderEplTable();
+      renderFixtures();
+      renderAccountAdminView();
+    }
+
+    // بوابة الدخول المسبق
+    function isGateUnlocked() {
+      try {
+        return SITE_KEYS.includes(sessionStorage.getItem(GATE_KEY));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function applyGateVisibility() {
+      const gate = document.getElementById("siteEntryGate");
+      const main = document.getElementById("mainAppContainer");
+      const unlocked = isGateUnlocked();
+      if (unlocked) {
+        gate.classList.add("hidden");
+        main.removeAttribute("aria-hidden");
+        document.body.style.overflow = "";
+      } else {
+        gate.classList.remove("hidden");
+        gate.style.display = "flex";
+        main.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "hidden";
+      }
+    }
+
+    function toggleSiteAccessKeyVis() {
+      const inp = document.getElementById("siteAccessKeyInput");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function verifySiteAccessKey() {
+      const inp = document.getElementById("siteAccessKeyInput");
+      const err = document.getElementById("siteAccessKeyErr");
+      const val = inp.value.trim();
+      if (SITE_KEYS.includes(val)) {
+        try {
+          sessionStorage.setItem(GATE_KEY, val);
+        } catch (e) {}
+        err.classList.add("hidden");
+        inp.value = "";
+        applyGateVisibility();
+        notify("تم فتح التطبيق");
+      } else {
+        err.classList.remove("hidden");
+      }
+    }
+
+    function lockEntryGateNow() {
+      try {
+        sessionStorage.removeItem(GATE_KEY);
+      } catch (e) {}
+      isSupervisorSession = false;
+      applyGateVisibility();
+      notify("تم قفل البوابة");
+    }
+
+    populateClubSelectFilter();
+    renderAllViews();
+    applyGateVisibility();
+  </script>
+
+  <datalist id="accessKeysDatalist">
+    <option value="ML000000">مفتاح الدخول الأساسي</option>
+    <option value="Ms2026">مفتاح 2026</option>
+  </datalist>
+  <datalist id="clubNamesDatalist">
+    <option value="آرسنال"></option>
+    <option value="برايتون"></option>
+    <option value="مانشستر سيتي"></option>
+    <option value="ليفربول"></option>
+    <option value="بورنموث"></option>
+    <option value="برينتفورد"></option>
+    <option value="ليدز يونايتد"></option>
+    <option value="توتنهام هوتسبير"></option>
+    <option value="هال سيتي"></option>
+    <option value="إيفرتون"></option>
+    <option value="تشيلسي"></option>
+    <option value="نيوكاسل يونايتد"></option>
+    <option value="أستون فيلا"></option>
+    <option value="نوتينغهام فورست"></option>
+    <option value="إيبسويتش تاون"></option>
+    <option value="كوفنتري سيتي"></option>
+    <option value="فولهام"></option>
+    <option value="سندرلاند"></option>
+    <option value="مانشستر يونايتد"></option>
+    <option value="كريستال بالاس"></option>
+  </datalist>
+  <datalist id="scoresDatalist">
+    <option value="0 - 0"></option>
+    <option value="1 - 0"></option>
+    <option value="0 - 1"></option>
+    <option value="1 - 1"></option>
+    <option value="2 - 0"></option>
+    <option value="0 - 2"></option>
+    <option value="2 - 1"></option>
+    <option value="1 - 2"></option>
+    <option value="2 - 2"></option>
+    <option value="3 - 0"></option>
+    <option value="3 - 1"></option>
+    <option value="3 - 2"></option>
+  </datalist>
+  <datalist id="venuesDatalist">
+    <option value="ملعب الإمارات"></option>
+    <option value="الاتحاد"></option>
+    <option value="أنفيلد"></option>
+    <option value="ستامفورد بريدج"></option>
+    <option value="أولد ترافورد"></option>
+    <option value="توتنهام هوتسبير"></option>
+    <option value="سانت جيمس بارك"></option>
+    <option value="فيلا بارك"></option>
+    <option value="أميكس"></option>
+    <option value="سيلhurst بارك"></option>
+  </datalist>
+
+  <datalist id="roundsDatalist">
+    <option value="1">الجولة 1</option>
+    <option value="2">الجولة 2</option>
+    <option value="3">الجولة 3</option>
+    <option value="4">الجولة 4</option>
+    <option value="5">الجولة 5</option>
+    <option value="6">الجولة 6</option>
+    <option value="7">الجولة 7</option>
+    <option value="8">الجولة 8</option>
+    <option value="9">الجولة 9</option>
+    <option value="10">الجولة 10</option>
+    <option value="11">الجولة 11</option>
+    <option value="12">الجولة 12</option>
+    <option value="13">الجولة 13</option>
+    <option value="14">الجولة 14</option>
+    <option value="15">الجولة 15</option>
+    <option value="16">الجولة 16</option>
+    <option value="17">الجولة 17</option>
+    <option value="18">الجولة 18</option>
+    <option value="19">الجولة 19</option>
+    <option value="20">الجولة 20</option>
+    <option value="21">الجولة 21</option>
+    <option value="22">الجولة 22</option>
+    <option value="23">الجولة 23</option>
+    <option value="24">الجولة 24</option>
+    <option value="25">الجولة 25</option>
+    <option value="26">الجولة 26</option>
+    <option value="27">الجولة 27</option>
+    <option value="28">الجولة 28</option>
+    <option value="29">الجولة 29</option>
+    <option value="30">الجولة 30</option>
+    <option value="31">الجولة 31</option>
+    <option value="32">الجولة 32</option>
+    <option value="33">الجولة 33</option>
+    <option value="34">الجولة 34</option>
+    <option value="35">الجولة 35</option>
+    <option value="36">الجولة 36</option>
+    <option value="37">الجولة 37</option>
+    <option value="38">الجولة 38</option>
+  </datalist>
+
+<script>
+(function ensureAll38RoundsAndSupervisorLock(){
+  for(let g=1; g<=38; g++){
+    ["fixtureGwFilter","adminGwSelect","resultGwSelect"].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el && ![...el.options].some(o=>o.value===String(g))){
+        const opt=document.createElement("option");
+        opt.value=String(g);
+        opt.textContent="الجولة "+g;
+        el.appendChild(opt);
+      }
+    });
+  }
+  const supPanel=document.getElementById("supervisorControlsPanel");
+  if(supPanel && typeof isSupervisorSession!=="undefined" && !isSupervisorSession){
+    supPanel.classList.add("hidden");
+  }
+})();
+</script>
+</body>
+</html>
